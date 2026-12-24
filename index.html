@@ -5,127 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5EFE3">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:,">
 <title>换乘</title>
-<style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#fff;color:#111;overscroll-behavior:none}
+<style>:root{--paper:#F5EFE3;--card:#FFFCF6;--ink:#33261D;--clay:#D97757;--deep:#B8532F}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--paper);color:var(--ink);overscroll-behavior:none}
 body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
 button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0}
 button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-button:disabled{color:#b5b5b5;cursor:default}
-:focus-visible{outline:2px solid #111;outline-offset:2px}
+button:disabled{color:#BDAF98;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 a{color:inherit;text-underline-offset:3px}
 #app{height:var(--app-h,100dvh);display:flex;flex-direction:column;overflow:hidden;position:relative}
-.solid{background:#111;color:#fff;height:48px;padding:0 28px;font-weight:600;font-size:17px}
+.solid{background:var(--ink);color:var(--card);height:48px;padding:0 28px;font-weight:600;font-size:17px;box-shadow:0 5px 0 var(--clay);margin-bottom:5px;transition:transform .08s,box-shadow .08s}
+.solid:active{transform:translateY(4px);box-shadow:0 1px 0 var(--clay)}
 .plain{height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
 
 /* 顶栏 */
-.bar{flex:none;height:46px;display:flex;align-items:center;padding:env(safe-area-inset-top) 6px 0;border-bottom:1px solid #111;font-size:15px}
+.bar{flex:none;height:46px;display:flex;align-items:center;padding:env(safe-area-inset-top) 6px 0;border-bottom:1px solid var(--ink);font-size:15px}
 .bar button{height:46px;padding:0 10px}
 .bar .home{font-weight:700;font-size:17px;margin-right:auto}
 
 /* 线路图 */
 .stage{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;-webkit-overflow-scrolling:touch}
 .map{display:block;width:100%;max-width:520px;height:auto;margin:auto;flex:none;overflow:hidden;user-select:none;-webkit-user-select:none}
-.map text{font-size:16px;fill:#111}
+.map text{font-size:16px;fill:var(--ink)}
 .map .city{font-size:34px;font-weight:700}
-.map .latin{font-size:13px;fill:#767676}
+.map .latin{font-size:13px;fill:#7F6F5B}
 .map .badge text{font-size:12px;font-weight:600;fill:inherit}
 .rail,.live{fill:none;stroke-width:10;stroke-linejoin:round;stroke-linecap:butt}
-.rail{stroke:#d9d9d9}
+.rail{stroke:#E0D5C1}
 .live{visibility:hidden}.live.show{visibility:visible}
-.cut{stroke:#fff;stroke-width:3.5;visibility:hidden}.cut.show{visibility:visible}
-.dot{fill:#fff;stroke:#111;stroke-width:2}
-.given .dot{fill:#111}
-.ring{fill:#fff;stroke:#111;stroke-width:2.6}
-.slot{fill:#fff;stroke:#a6a6a6;stroke-width:1;stroke-dasharray:3 3}
+.cut{stroke:var(--card);stroke-width:3.5;visibility:hidden}.cut.show{visibility:visible}
+.dot{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.given .dot{fill:var(--ink)}
+.ring{fill:var(--card);stroke:var(--ink);stroke-width:2.6}
+.slot{fill:var(--card);stroke:#B3A48B;stroke-width:1;stroke-dasharray:3 3}
 .full .slot{visibility:hidden}
 .hit{fill:transparent}
 .st{cursor:pointer;outline:none}
-.st:focus-visible .slot{visibility:visible;stroke:#111;stroke-dasharray:none;stroke-width:2;fill:none}
-.picking .st:not(.full) .slot{stroke:#111;stroke-dasharray:none}
-.st.over .slot{visibility:visible;fill:#d9d9d9;stroke:#111;stroke-dasharray:none}
+.st:focus-visible .slot{visibility:visible;stroke:var(--ink);stroke-dasharray:none;stroke-width:2;fill:none}
+.picking .st:not(.full) .slot{stroke:var(--ink);stroke-dasharray:none}
+.st.over .slot{visibility:visible;fill:#E0D5C1;stroke:var(--ink);stroke-dasharray:none}
 .st.full:not(.given) .hit{touch-action:none}
-.ch text{fill:#5a5a5a;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
-.given .ch text{fill:#111}
-.ch.same text{fill:#111;font-weight:700}
+.ch text{fill:#6B5A49;paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.given .ch text{fill:var(--ink)}
+.ch.same text{fill:var(--ink);font-weight:700}
 .ch .box{fill:none}
-.mark{fill:#111}
+.mark{fill:var(--ink)}
 .st.key .ring:not(.in),.st.key .dot{stroke-width:5}
-.st.key .slot{stroke:#111;stroke-width:2;stroke-dasharray:none}
+.st.key .slot{stroke:var(--ink);stroke-width:2;stroke-dasharray:none}
 .locked .st{cursor:default}
 
 /* 列车 */
 .train path{fill:none;stroke-linejoin:round}
-.train path:first-child{stroke:#111;stroke-width:16}
-.train path:last-child{stroke:#fff;stroke-width:4}
+.train path:first-child{stroke:var(--ink);stroke-width:16}
+.train path:last-child{stroke:var(--card);stroke-width:4}
 .train.slow path:last-child{stroke-dasharray:5 3;stroke-width:6}
 .train.fast path:first-child{stroke-width:15}
 .running .mark,.express .mark{visibility:hidden}
-.running .ch text{fill:#b0b0b0;font-weight:400}
-.running .lit .ch text{fill:#111;font-weight:600}
-.running .dot,.running .ring{stroke:#a6a6a6}
-.running .given .dot{fill:#a6a6a6}
-.running .lit .dot,.running .lit .ring{stroke:#111}
-.running .lit .ring.in,.running .lit .dot{fill:#111}
-.express .ch text{fill:#5a5a5a;font-weight:400}
-.express .past .ch text{fill:#c4c4c4}
-.express .halt .ch text{fill:#111;font-weight:700}
-.express .halt .ring.in{fill:#111}
-.reveal .halt .first .box{fill:#111}
-.reveal .halt .first text{fill:#fff;stroke:none}
+.running .ch text{fill:#B8AA92;font-weight:400}
+.running .lit .ch text{fill:var(--ink);font-weight:600}
+.running .dot,.running .ring{stroke:#B3A48B}
+.running .given .dot{fill:#B3A48B}
+.running .lit .dot,.running .lit .ring{stroke:var(--ink)}
+.running .lit .ring.in,.running .lit .dot{fill:var(--ink)}
+.express .ch text{fill:#6B5A49;font-weight:400}
+.express .past .ch text{fill:#CABCA3}
+.express .halt .ch text{fill:var(--ink);font-weight:700}
+.express .halt .ring.in{fill:var(--ink)}
+.reveal .halt .first .box{fill:var(--ink)}
+.reveal .halt .first text{fill:var(--card);stroke:none}
 
-/* 立体行车画面，盖在平面图上 */
-.play .body{position:relative}
-.scene{position:absolute;overflow:hidden;background:#fff;pointer-events:none;opacity:0;transition:opacity .24s}
-.scene.show{opacity:1}
-.tray.low{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
-.low+.scene{border-bottom:1px solid #111;box-sizing:content-box}
-.scene canvas{display:block;width:100%;height:100%}
-.map.names{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;margin:0}
-.names .ch text{fill:#8a8a8a}
-.names .st{transition:opacity .2s}.names .off{opacity:0}
+/* 立体画面。站名等元素浮在画布上，由场景逐个定位 */
+.view{position:relative;overflow:hidden;overflow:clip;background:var(--paper)}
+.view canvas{display:block;width:100%;height:100%}
+.stage.deep{display:block;padding:0}
+.room{position:relative;width:100%}
+.room .view{position:sticky;top:0;width:100%}
+.map.deep{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;margin:0}
+.deep .rail,.deep .live,.deep .cut,.deep .dot,.deep .ring,.deep .city,.deep .latin{display:none}
+.deep.running .ch text{fill:#8E7D67}.deep.running .lit .ch text{fill:var(--ink)}
+.deep .name{transition:opacity .2s}.deep .off .name{opacity:0}
+
+.cover.deep{position:relative;max-width:none;overflow:hidden}
+.cover.deep .view,.journey.deep .view{position:absolute;inset:0}
+.deep .flat{display:none}
+.cover.deep svg{position:absolute;inset:0;height:100%}
+.cover.deep text{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.cover.deep .foot{position:absolute;bottom:0;left:0;max-width:400px}
+@media (max-height:479px) and (min-aspect-ratio:13/10){.cover.deep .foot{top:0;background:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}}
+.names{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.names text{font-size:22px;font-weight:600;fill:var(--ink);dominant-baseline:central;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round;transition:opacity .2s}
+.names .end{font-weight:800}.names .past{fill:#B3A48B}.names .off{opacity:0}
 
 /* 词库 */
-.tray{flex:none;border-top:1px solid #111;padding:8px 12px calc(10px + env(safe-area-inset-bottom));position:relative;background:#fff}
-.say{font-size:14px;min-height:21px;margin-bottom:8px;color:#333}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{height:40px;padding:0 10px;border:1.5px solid #111;font-size:17px;background:#fff;touch-action:none}
-.chip.on{background:#111;color:#fff}
-.chip.used{border-color:#d9d9d9;color:#bdbdbd}
-.ghost{position:fixed;z-index:9;pointer-events:none;height:36px;line-height:36px;padding:0 10px;background:#111;color:#fff;font-size:17px;transform:translate(-50%,-50%);white-space:nowrap}
+.tray{flex:none;border-top:1px solid var(--ink);padding:8px 12px calc(10px + env(safe-area-inset-bottom));position:relative;background:var(--card)}
+.say{font-size:14px;min-height:21px;margin-bottom:8px;color:#4A3A2D}
+.chips{display:flex;flex-wrap:wrap;gap:12px 7px;padding-bottom:6px}
+/* 词牌、按钮、车票都有厚度，按下去会陷进去 */
+.chip{height:40px;padding:0 10px;border:1.5px solid var(--ink);font-size:17px;background:var(--card);touch-action:none;box-shadow:0 5px 0 -1.5px var(--clay),0 5px 0 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.chip:active,.chip.on{transform:translateY(4px);box-shadow:0 1px 0 0 var(--ink)}
+.chip.on{background:var(--deep);color:var(--card)}
+.chip.used{border-color:#E0D5C1;color:#BFB199;transform:translateY(5px);box-shadow:none}
+.ghost{position:fixed;z-index:9;pointer-events:none;height:36px;line-height:36px;padding:0 10px;background:var(--ink);color:var(--card);font-size:17px;transform:translate(-50%,-50%);white-space:nowrap;box-shadow:0 5px 0 var(--clay)}
 .head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
 .head button{flex:none;font-size:14px;line-height:21px;text-decoration:underline;text-underline-offset:4px;padding:0 2px 8px}
 .freq{display:none}
-.freq div{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #d9d9d9}
-.freq span{height:35px;display:flex;align-items:center;gap:6px;font-size:18px;border-bottom:1px solid #d9d9d9}
-.freq i{font-style:normal;font-size:13px;color:#555;font-variant-numeric:tabular-nums}
-.freq .ok{color:#a6a6a6}.freq .ok i{color:#a6a6a6}
-.freq .over{font-weight:700}.freq .over i{color:#111;text-decoration:underline;text-underline-offset:3px}
-.freq p{font-size:13px;color:#555;margin-top:8px}
+.freq div{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #E0D5C1}
+.freq span{height:35px;display:flex;align-items:center;gap:6px;font-size:18px;border-bottom:1px solid #E0D5C1}
+.freq i{font-style:normal;font-size:13px;color:#6B5A49;font-variant-numeric:tabular-nums}
+.freq .ok{color:#B3A48B}.freq .ok i{color:#B3A48B}
+.freq .over{font-weight:700}.freq .over i{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.freq p{font-size:13px;color:#6B5A49;margin-top:8px}
 .tray.table .chips{display:none}.tray.table .freq{display:block}
 .row{display:flex;align-items:center;gap:20px;margin-top:12px}
 
 /* 提示 */
-.hints{position:absolute;inset:auto 0 0 0;min-height:100%;background:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;z-index:3}
+.hints{position:absolute;inset:auto 0 0 0;min-height:100%;background:var(--card);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;z-index:3}
 .hints p{margin-bottom:8px;font-size:15px}
 .hints b{margin-right:10px}
 .hints .row{margin-top:auto;justify-content:space-between}
 
 /* 车票 */
-.ticket{border:1px solid #111;border-bottom-width:8px;padding:12px 14px 12px;max-width:420px;margin:2px auto 0}
+.ticket{border:1.5px solid var(--ink);background:var(--card);padding:12px 14px 10px;max-width:420px;margin:2px auto 9px;box-shadow:0 8px 0 -1.5px var(--clay),0 8px 0 0 var(--ink);transform-origin:50% 100%;animation:lift .5s cubic-bezier(.2,.8,.3,1)}
+@keyframes lift{from{transform:perspective(700px) rotateX(-80deg)}}
+.calm .ticket{animation:none}
 .route{display:flex;align-items:flex-start;justify-content:space-between;text-align:center}
 .route b{font-size:24px;line-height:1.2;font-weight:700}
-.route small{display:block;font-size:12px;font-weight:400;color:#555}
-.route .way{font-style:normal;min-width:44px;flex:1;margin:1px 14px 0;font-size:15px;border-bottom:1.5px solid #111;position:relative;align-self:flex-start;padding-bottom:3px}
-.route .way::after{content:"";position:absolute;right:0;bottom:-1.5px;width:9px;height:9px;border-bottom:1.5px solid #111;transform:rotate(45deg);transform-origin:100% 100%}
+.route small{display:block;font-size:12px;font-weight:400;color:#6B5A49}
+.route .way{font-style:normal;min-width:44px;flex:1;margin:1px 14px 0;font-size:15px;border-bottom:1.5px solid var(--ink);position:relative;align-self:flex-start;padding-bottom:3px}
+.route .way::after{content:"";position:absolute;right:0;bottom:-1.5px;width:9px;height:9px;border-bottom:1.5px solid var(--ink);transform:rotate(45deg);transform-origin:100% 100%}
 .meta{display:flex;justify-content:space-between;font-size:14px;margin:8px 0 10px;gap:8px}
 .meta strong{font-weight:600}
 .pass{display:flex;align-items:center;gap:10px}
 .pass label{font-size:15px;flex:none}
-.pass input{flex:1;min-width:0;height:44px;border-bottom:2px solid #111;font-size:20px;letter-spacing:.25em;outline:none;text-align:center}
-.pass input:focus{background:#f2f2f2}
+.pass input{flex:1;min-width:0;height:44px;border-bottom:2px solid var(--ink);font-size:20px;letter-spacing:.25em;outline:none;text-align:center}
+.pass input:focus{background:#F8E6DB}
 .pass .solid{height:44px;padding:0 18px;font-size:16px}
 .under{display:flex;justify-content:space-between;align-items:center;max-width:420px;margin:0 auto;font-size:14px;min-height:36px}
 .under button{height:36px;text-decoration:underline;text-underline-offset:4px;flex:none}
@@ -135,20 +153,20 @@ a{color:inherit;text-underline-offset:3px}
 .route .to.code{font-size:14px;line-height:1.5;font-weight:700;margin-top:3px}
 .sheet{display:block;padding:14px 16px 18px}
 .sheet h2{font-size:20px;line-height:1.4}
-.sheet p{font-size:13px;color:#555;margin-bottom:10px}
-.codons{width:100%;max-width:560px;border-collapse:collapse;table-layout:fixed;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.codons td{border-top:1px solid #111;padding:6px 0 7px;vertical-align:top;white-space:nowrap}
-.codons b{margin-left:7px}
+.sheet p{font-size:13px;color:#6B5A49;margin-bottom:10px}
+.codons{width:100%;max-width:560px;border-collapse:separate;border-spacing:7px 13px;margin:0 -7px;width:calc(100% + 14px);table-layout:fixed;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.codons td{border:1.5px solid var(--ink);background:var(--card);box-shadow:0 7px 0 -1.5px #EBC7B3,0 7px 0 0 var(--ink);padding:6px 0 7px 7px;vertical-align:top;white-space:nowrap}
+.codons b{margin-left:5px}
 
 /* 终到站 */
-.tabs{display:flex;gap:4px;margin:-8px -12px 8px;padding:0 8px;border-bottom:1px solid #d9d9d9}
-.tabs button{height:40px;padding:0 10px;font-size:15px;color:#555}
-.tabs [aria-pressed=true]{color:#111;font-weight:700;box-shadow:inset 0 -3px #111}
+.tabs{display:flex;gap:4px;margin:-8px -12px 8px;padding:0 8px;border-bottom:1px solid #E0D5C1}
+.tabs button{height:40px;padding:0 10px;font-size:15px;color:#6B5A49}
+.tabs [aria-pressed=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--ink)}
 .tabs span{margin-left:auto;align-self:center;font-size:14px;padding-right:4px}
 .clue{font-size:15px;margin-bottom:2px}
 .final .pass{margin-top:12px}
-.final .pass input{flex:none;width:142px;height:52px;border:0;padding:0 0 6px 16px;font-size:28px;letter-spacing:32px;text-align:left;background:linear-gradient(#111,#111) 4px 100%/52px 2px no-repeat,linear-gradient(#111,#111) 64px 100%/52px 2px no-repeat}
-.final .pass input:focus{background-color:#fff}
+.final .pass input{flex:none;width:142px;height:52px;border:0;padding:0 0 6px 16px;font-size:28px;letter-spacing:32px;text-align:left;background:linear-gradient(var(--ink),var(--ink)) 4px 100%/52px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) 64px 100%/52px 2px no-repeat}
+.final .pass input:focus{background-color:var(--card)}
 .final .pass input.typing{font-size:18px;letter-spacing:0}
 .final .pass .solid{margin-left:auto}
 .final .under{max-width:none}
@@ -156,47 +174,61 @@ a{color:inherit;text-underline-offset:3px}
 /* 桥 */
 .bridge{max-width:460px;margin:0 auto}
 .bridge h2{font-size:28px;line-height:1.3;margin-bottom:4px}
-.src{font-size:13px;color:#555;margin-top:6px}
+.src{font-size:13px;color:#6B5A49;margin-top:6px}
 .src a{margin-left:8px}
 
 /* 两城之间 */
-.journey{position:absolute;inset:0;background:#fff;overflow:hidden;z-index:5}
-.journey .way{position:absolute;left:28%;top:0;width:12px;height:100%;background:#111;transform:translateX(-50%)}
-.journey .car{position:absolute;left:28%;top:50%;width:26px;height:190px;background:#fff;border:7px solid #111;transform:translate(-50%,-50%)}
+.journey{position:absolute;inset:0;background:var(--paper);overflow:hidden;z-index:5}
+.journey .way{position:absolute;left:28%;top:0;width:12px;height:100%;background:var(--ink);transform:translateX(-50%)}
+.journey .car{position:absolute;left:28%;top:50%;width:26px;height:190px;background:var(--card);border:7px solid var(--ink);transform:translate(-50%,-50%)}
 .journey .stops{position:absolute;left:28%;top:50%;will-change:transform}
-.journey .stops div{position:absolute;left:0;white-space:nowrap;font-size:22px;line-height:30px;color:#767676;padding-left:36px;transform:translateY(-50%)}
-.journey .stops i{position:absolute;left:0;top:50%;width:26px;height:3px;background:#111}
-.journey .stops .end{color:#111;font-weight:700;font-size:32px}
+.journey .stops div{position:absolute;left:0;white-space:nowrap;font-size:22px;line-height:30px;color:#7F6F5B;padding-left:36px;transform:translateY(-50%)}
+.journey .stops i{position:absolute;left:0;top:50%;width:26px;height:3px;background:var(--ink)}
+.journey .stops .end{color:var(--ink);font-weight:700;font-size:32px}
 .journey .arrive{position:absolute;left:28%;right:16px;top:50%;margin:46px 0 0 36px;visibility:hidden}
 .journey.in .arrive{visibility:visible}
 .journey .arrive p{margin-bottom:14px}
 .journey .skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
 .journey.in .skip{display:none}
+.journey.deep>.way,.journey.deep>.car,.journey.deep>.stops{display:none}
+.journey.deep .arrive{left:0;right:0;top:auto;bottom:0;margin:0;padding:18px 24px calc(26px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--ink)}
+.journey.deep .arrive p{font-size:20px;font-weight:600}
+.journey.deep .skip{background:var(--card);padding:0 14px}
 
 /* 结尾 */
-.finale{position:absolute;inset:0;background:#fff;overflow:hidden}
+.finale{position:absolute;inset:0;background:var(--paper);overflow:hidden}
 .finale svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .finale .skip{position:absolute;right:16px;top:calc(8px + env(safe-area-inset-top))}
-.finale .ends{position:absolute;display:flex;gap:26px;align-items:center;bottom:calc(26px + env(safe-area-inset-bottom));color:#fff;visibility:hidden}
+.finale .ends{position:absolute;display:flex;gap:26px;align-items:center;bottom:calc(26px + env(safe-area-inset-bottom));color:var(--card);visibility:hidden}
 .finale .ends.show{visibility:visible}
-.finale .ends .solid{background:#fff;color:#111}
-.finale :focus-visible{outline-color:#fff}
+.finale .ends .solid{background:var(--card);color:var(--ink);margin-bottom:0}
+.finale.deep .skip{background:var(--card);padding:0 12px}
+.finale :focus-visible{outline-color:var(--card)}
+
+.finale.deep .view{position:absolute;inset:0}
+.finale .panel{position:absolute;left:0;right:0;bottom:0;min-height:200px;background:var(--ink);color:var(--card);padding:24px 24px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:20px;will-change:transform}
+.finale .panel p{opacity:0;transition:opacity .6s;font-size:20px}.finale .panel p+p{font-size:clamp(22px,7.4vw,30px);white-space:nowrap;font-weight:700;line-height:1.35;margin-top:4px}.finale .panel .on{opacity:1}
+.finale .panel .ends{position:static}
+@media (min-width:700px),(max-height:480px){.finale .panel{flex-direction:row;align-items:center;justify-content:center;gap:64px;min-height:150px}}
+@media (max-height:480px){.finale .panel{min-height:0;padding:14px 24px;gap:36px}.finale .panel p+p{font-size:24px}}
 
 /* 桥的来历 */
+.page>.hero{max-width:none;padding:0;height:min(46vh,300px);border-bottom:1px solid var(--ink)}
+.hero .view{width:100%;height:100%}
 .page{flex:1;overflow-y:auto;width:100%}
 .page>div{max-width:620px;margin:0 auto;padding:26px 24px 48px}
 .page h1{font-size:40px;line-height:1.2;margin-bottom:26px}
-.page section{border-top:1px solid #111;padding:14px 0 22px}
+.page section{border-top:1px solid var(--ink);padding:14px 0 22px}
 .page h2{font-size:22px;line-height:1.4;margin-bottom:4px}
 
 /* 首页 */
 .cover{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:520px;margin:0 auto;overflow-y:auto}
 .cover svg{display:block;width:100%;height:auto;flex:none}
-.cover text{fill:#111}
-.cover .off{fill:#a6a6a6}
+.cover text{fill:var(--ink)}
+.cover .off{fill:#B3A48B}
 .cover .go{cursor:pointer}
 .cover .foot{margin-top:auto;padding:8px 24px calc(20px + env(safe-area-inset-bottom)) 24px}
-.cover .foot p{font-size:14px;color:#555;margin-top:14px}
+.cover .foot p{font-size:14px;color:#6B5A49;margin-top:14px}
 .cover .opts{display:flex;gap:22px;font-size:15px;margin-top:6px}
 .cover .opts button{height:44px}
 
@@ -205,7 +237,7 @@ a{color:inherit;text-underline-offset:3px}
   .play .body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 420px}
   .play .stage{min-width:0;padding:12px}
   .map{width:100%;height:100%;max-width:none}
-  .tray{border-top:0;border-left:1px solid #111;padding:32px 28px;display:flex;flex-direction:column}
+  .tray{border-top:0;border-left:1px solid var(--ink);padding:32px 28px;display:flex;flex-direction:column}
   .say{font-size:16px;margin-bottom:18px;min-height:48px}
   .chip{height:46px;padding:0 14px;font-size:19px}.chips{gap:10px}
   .freq{display:block;margin-top:28px}.head button{display:none}.tray.table .chips{display:flex}
@@ -219,14 +251,14 @@ a{color:inherit;text-underline-offset:3px}
 @media (min-width:560px) and (max-width:899px) and (max-height:480px){
   .play .body{flex-direction:row}
   .play .stage{flex:1;min-width:0;height:auto;max-height:none}
-  .tray{flex:none;width:330px;max-height:none;overflow-y:auto;border-top:0;border-left:1px solid #111}
+  .tray{flex:none;width:330px;max-height:none;overflow-y:auto;border-top:0;border-left:1px solid var(--ink)}
 }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <noscript>这个游戏需要打开浏览器的 JavaScript。</noscript>
-<script>const DATA = "ZjxzRVdHT1cHHHxTC0NPDhcMW0VFXUFdVFoVFBtOUkhRWx16Y6rs0a3516Doxmlgbz0mKjRwaQ9mYGd0a29rAXF8Ng4VEAxGX0SA6tCO0+yJ1sWY3v+cyPmT8fWe+MKYxZ36p4rGi5nDjr/EqKsIBw5FR0FEQhAJbxfRjYfdgrHbpobWwvql2cCh/uOv4tOk8MGm6dG3ztqw7daz4PO9wOS4ztOH++aGyfKF5+qO9uCL8eWM8P2V8NOcztab+feT/8D7kLrEmajGt4/Cn4LBhabPrawNHBPWi5ncoYPRu5nfhL3ZlNmn2uynxcqgy+6j7vCkycO41diw1Ni119p7B3d+NjsmQltTT0YJDwkNGkhRNxZMBhRTSFEAV1pVFhgXHl5HP/awtcmds8yEqsCSlggHDk5BQ19DEAkWFgcGCQgLCh4RHFYuKmB5ZmYgIS4vLC1uYWw/MSU6cW4ODWNodW1rAXEFblFRTlRUOEo8WllaR11bXjJcKkFARFlHQUgkJ1deH3x6eEUDGHgTFwoTGHQGCUBCQV8SC1RSWEZTGxpKTlRMThwFG3Fucmh3GzoVZWg4OCw6Jj8/IXFuDi11OXtgebve+bbYwEBPRh1EXV9bRkkVT1RYQF1QAB0RE1VCWxhZUF95Zj0aEQ4BQFwEHRgFCExFW0tBEgtGQUFQGhVQTFgZBltfUzMkP28/ZydlcmutyOuk6/O51t670N90e3oheGFtaGtzQhhAWVVUU0tKGgMPCU9UTQJTXlEQDVRNSFVYHwVfJzMpDANFSlJASAUST0tHX0gCDVhEUBEOU1dbS1xHF0cfXx16Y6vXwaDny6HOxqPIx2xjcilwaWZiZnt6IHhhbWtuc0ISCwcBR1xFCktGSQgVTFVAXVAXDVdMR1RbHRIKGHM8JUZATlBBCQRPXUsIEUpMQlxVTG8fFldXWVMbAGAe1Kq6peDOqsPJrsPCa2Zpq87ppvXtu9TYvdLdegQndyd/NztCW0AXDQQIDQEHSEdOGQcbHBRQSVaQ0t6ezd9ZUF9xf2tJTwAZBnFPRkZDQ0UOAQxBUVxXY1tGFA1jCAIXCQ9jE2IyKzkhZ3wce396Z3l/ehJ8czs9ICc5dWJ7vNb+uefHh8r7hP7hjsjlhtbnhMvviuL9lsvQk+vWn8PFn8T3+oSbyaOZxI+8z6SVz6SOyJWkzLCzEB8WXV9ZTEoYAWcf2oTOpMTaoeD7oNLNreDVqPDPtOn2u+rssNnwutrZutD8u9n5hcj9jcDmjfnmjfvbiOHVlcr5kM3SkeXYncHDkqGS96OcxbeMwryjwIanz5Sgy4uq3o6/0bqZ04Oc37602JClpe/Bp//ppcfKa2ZpqPXqqc3wtenrsszTv/X2v+TduufKh+/BgNz+gMPwjPPDju7jmNbRlvLOlff1mvr5XiAxPHRFWAAZFwkES0FHT1gOF3VUElhWEQ4XRBUUG1RaUVgcBWJwp8zzovz4amVoKCMhIT1ya3BwFxdnZmkYeHd+NDA0QltAQAIDAAEOD0hHTh0PGxhTSCgvR0ZDVExKJlAmLy4rDBgQfgh+FxEcBRsYHnACdAEHBh8ADABqZRUYWV1ZWVpiexlxdHFqdXoUZmkgIiE/cms0MjgmM3t6Ki40LC58ZTtRTlJIV0pURF1GXkBbQlhcSV5KKQhaDFoQHllGX2Q8MwJPQ05BBxwFGsylnMuXkQ0cE1FcWFpEFQIbGX56eA0OcWNuYS0rLWVya2l6fXx/fmFzfnEkNCI/emMBAG1vanNRUlA+SD5UVFhFWFhUMEI0QkJCX0ZDQCpUIktJTFEuKSl9DXkSFhUKExgRdwd3Hx4XHAULBWloGhVaWF5cWR8EZHl3bnJ0cRtraiUlJDxvdCkxPSE2eHclIzcpKXlmBm9vTFJOUlVJV1VEWFlHWkFfW1xAR19MWUdBJQQnV14OaX9rSU5MUAYffVwKSAgRDsq6mti1oxEYF04VAgsKDxAfRx16dHJvZjYvIy1rcGk+b2JtNClwaWR5dDMhe2BrcH85NhYEDEFeAwcLGwxGSQQYDE1KFxMfBxALWwNbG1lGX/WvmcikssugtAQLClEIER4dGgMSSBAJDQUaFUtQXl4eBxxNYm1gJzxnfHdkay4ybnd+Y3I2OyUxO3RtPjg2KDlxfDcVA0BZAgQKFA0URhBODExVUpT0yJzE8J/96VhXXgU/JC4WFQ4BXQccFhsbBglfREpKEgsQQRYZFFNAGwAKEB9aRmJ7dm9mIi8xLSdocSosIjw1fXA7ITd0bT44Nig5IHIkQgBAWUaNwcSN79FJQE8WTUpAREdYVw9VQkhNSVBfbnd7RQMYAVYHCgVMUQgRHAEMS0kTCB4BGRRQUU9fVR4HWF4sMidvZi0zJWpzPjk5KDNjK3MzcW53s9HjscPlfnF8J0JbU1VQSUQeSlNYWVlBTBwZFRdRTlcaVVRbHgNeRy0yPURYABkUCQRAQV9PRQ4XWl1FVB4RXEBUFQJfW1dPWEMTO2MjYX5no+PvodP1bmFsN3JrY2VgeXQuemNobGVxfCwJBQdBXkcKRURLDhNOV15DUhULUU5FWlUfEAweEl8neH5MUkcPBk1TRQoTTEpAXktSHEoQUhYPFNGsh9+fmx8SHThjeHJycWplMWtweH9/Ym0jODY2dm90JXp1eD8kf2RvTEMGGkZfUEtKDgMdCQNMVRYQHgARWVQfDRtYQQgPaHtiDFoAQgYfBMKMjs+PmMWhsxIdEEsWDwcBDBUYQh4HDQZybWAwLSEjZXJrOGlgbyo3cmtif3YxL3ViaXZ5OzQoOg5DWAUFCRUCREsCHg5PVAkRHQEWCVkNVRlbQFma3Lj7u5QDDgFcBxwWHh0GCVUPFBsFAx4RR1xSUhoDGEkeERxbOGN4c2hnIj5qc2d9YG8pJiY0PHFuMzc7Kzx2eTQoPH1aFRAWARhKHEoISFFOisXklMvWldXQVFtaAVhBTUspMj1ZAxgXHRMKBVtATk4OFwxDEh0QV0wXDAcUG15CHgcOE2ImKzUhK2R9PDs/LmBvJjoyc2g1NTklMiV1IXk9f2R9iMbBhfLcgc/jS0ZJFE9UXkJFXlENV0xGS0tWWQ8UeXs9GgNOAQgHQl8KExoHDklXDQoFHhFTXEBSVhsAXV1RTVpsYyo2Jmd8ISklOS4xYTVtMXNocbzy9b/37Xh3fiV8ZVJRWk9GHERdWlhcR04eBwsVU0hRBldaVRwBWEFMUT96ZgIbDxYIB0FOXkxECRZLT0NDVB4RXEBUFQJfW1dPWEMTO2MjYX5no/fHoeX/bmFsN3JrYGBkeXQuemNobm5xfCwJBQdBXkcURURLDhNOV15DUhULUU5FWlUfEAweEl8neH5MUkcPBk1TRQoTTEpAXktSHEoQUhYPFNKcnt+Lsx8SHThjeHF0fWplMWtweXR1Ym0jODY2dm90JXp1eD8kf2RvTEMGGkZfU0tKDgMdCQNMVRYQHgARWVQfDRtYQRoccW16XQ1ZAUUHHAXNjY3OqYHIpZUTHhFMFwwGCgEWGUUfBAx2eW5hNywiImpzaCduYWwrKHNoY3h3Mi56Y3dvcH85NhYEDEFeAwcLGwxGSQQYDE1KFxMfBxALWwNbG1lGX/uUusWFlgEIB14FEhgYEwAPVw0KBQMFGBdFXlxcGAEeURwTYiU6YX51amUsMGhxeGFsKDknNz12byIlLTx2eTQoPH1aBwMPFwAbSxNLC0lWT4nP8ZTWx1ZZVA9aQ0hLRFE/Zz0aFRsVCAdVTkxMCBEOXwwDElVKEQ4FGhVcQBgBDBEcWCk3Jy1mfyAmJDovZ24lOy1yazQyOCYzKgV1eDk9MzV9WjpAi9XjjuL4ge76TkFMisD+mtzAV1pVkN7Zk9PJPzI9x4GjxoCRBAsKwY2IyauVDRwT15eT0Ia4GhUY3pia25v0qc3fZmlkouzur87gq8Tqcn1wtfXws/Pse3Z5ufn5t/nfQE9GgODcgNjsg+n9TENSmdXQkuPPkNDyWFdemomr96SwAA8Gw7KZzY2NCXEBDF9RQkFEW0dSFQIb0pyf26qBpuDnYWhnMi4rIi8/bnc1bTYjPT52bw11vf3zvej4fHNCNQsCCg8PCUo0RkkYAkxVK1OX/uORzNtaVVg1HRN3d3FHA38PBktJBRILbRoeHxcNHBNWUkBQFA0aCwoJCtiHi3FzpN/Md3+h3+xoZ24/OyM1c2hxssn6sfT4v9PLteP5he7IhuX5gOrKjdPzi8b3TQ1dUAcdFh0SDDETFQgOPyREAseoqcyYgMCNgc6Tpsq0q9WcpdayuN6Yg92Cu9W8s9D8zaXH8qDWya3S1K7E/an177nl/LHO6Ljk1b3H17rC1Ije+4vS+o7azo3W8Yns8ors2Zfg3pDx15/S45j8/z8yPceNjsecpcOmtM+yhM+toseXkte1j9a2uteFtt6zl9uw1qbu76D9xqPw46/m267Ow7j28bDU2LXX2nsHd34/LDYEBgdBXh5EEw0RHklWT4bI05fmzZLU05HQ05LM1JuoqfmSks2fqMCWls21gs6IhMibldaZqtKit9+GgNm7vgwHDXek+/eh/vyhwNml98Cr7+q46/m71+iy7Na94va1yuq56fKH3+SK2uuAx8OD5NSH7+qZzfSX9fRVVFsJFAkPfntsAht5eAbBnorNspfNu4jIpZXWj6IWGRRfTE1KSAYSEVwubyErLSsnIykgJjJiLiEifjI8fDV6ZGdqamtrc29ucDcyVFZXV1UCUF4LWF1dCloREhZLQ0MUR0odVBMIEHE8Qgx6AMWaq8Ceq8+8m8W6lQ0cE1pHQEVFDRcWVxVIVVtPITEnMWomKGgmLD04CCg6Ljk9DTU7JyE2Kj0FaGRvbGZZVUA+ORhKRQIGHxkCCBdNSipQltDckMPdnPfsXlE/+K2HxJW9zICZBQQLz5WbyJmx1ImuERgX0IK23Les1JiBHWxjpPD0oOjOamVordf/p9fMterPdnl0sePMv+zCuebDQk1AhfrGg93sS0ZJidP+isfvlsvoV1pVndfFnsvj+aaDAg0Ay76pw7iIzKe8DgEMyp6r2oyoFxoV3oK73oujHBNipM/UoP/qosXeaBZgby89IjgkNnZvdLLVzr7h8LjW74Tb5IDk50QaRBJIAghPVE0eEBwZHRsRVVRbDhIIEXg8JQLEr7TAn4oFBAtGSlhEQA0KE3xSWl9fWV8bFhlSXFNaEC4xYX4edHF6ZX99EWFsPDkrN3FuDmVhaHVvY2wAcn0JDxYRC0dcRYDG547W/ofo/Jfu+lRBVpPA05LU8ZqJtvuYrMabrsqaq82mhc+XiMiwldmdvt2Xp9+Zkdm7vh8SHSgoLDc3Z3wcaq3xxa/NwqrP37fxzbbW2r3n2r/k1rjRyI7e74De6ITo5YzKyYjMxpPx/5bK9ZLP8p/005/9n/uPi8e+qsyKq86KuMKKhMSpo9aDk9WovNGtvNyXrNOBstf/2Kb77q3pyq35+6zY5ar33bXq2bfV1HV0e7338Lnm1oTZyIXpx4Le8I7B8or1wYzw/ZfX05Pjx5701Jj88P6enQJ8DgFPQF8FEhwGCUBEQEpDEwhoTxdfUxoDGFkeERxRISwnYX5nd6LH/q3x829ibTM+Pjwmd2x1e2lqGm4Ybn1MQwsND0dcRUsPDA0KCwhNXFMCEgAdVE0jIktKTFEqLkIMehMaEAkXEhx0BnAdFBoDAQkEbhhuBwIIFQgIDGASZHF0cm93dnYaZBJ4fnhhenxkDH4IZmBie2xvbAZwBm9oUE1XVlQ4O0tKCwsPCwhMVStJRF9AQStbWhUVFAxfJ3h+TFJHDwZWUkhYWggRdx0CHhwDHgAYARoCFA8WDBAFY0JsOmAqIGd8ZStrZmkiLCMqcmtwAGWw2eC/4+V5cH89MAwOEEFeR0VTXSsuKVhPQk0ZHxlRTldVRklIS0pNXzE8b0FVSgEefn0WHRkGHBxwAnQBBAIfBgYGahRiCAoMEQwGcBxuGHZ0dmt9fHoWEWFsLTE1NTZ2bw1mbW92b2gAcn0MDg0TRl8ABgQaD0dOHhoAAAJQSS9MWkZUSEpXTUwxLTMREw4SFwkXEwQcBhoZAR8ZHAYeAgNoS2oUG0lPXUlXUC4yYHkfPmQmanNortPDq+3Jc35xLHdsZmlpdnklf2RoUE1AEA0BA0VSSwZJQE8KF1JLQl9WEQ9VQk1WWRsUa3txAhtWUVFACgVAXEgJFktPQ0NUTx9PF1cVAhvTroPYobFibWA7Zn93cnhlaDJud39+YH1wID0xM3ViezZ5cH86J0JbUk9GAR9FUl9GSQsEGAoeU0gVFRkFElRbEg4eXydqbVVEXw9fB0cFEgvPtKLIo7gSHRBLFg8HDgwVGEIeBw8IcG1gMC0hI2VyazhpYG8qN3JrYn92MS91Yml2eTs0KDoOQ1gFBQkVAkRLAh4OT1QJER0BFglZDVUZW0BZmsyC+5K3Aw4BXAccFh0ZBglVDxQdAwEeEUdcUlIaAxhXHhEcWzhjeHNoZyI+anN6Z24qJzk1P3BpMjQ6JD11eDMpP3xlFBMXBhlJHUUJS1BJieD5i8rdl9fTkNvRWlVYA15HLCsvDANbAR4WFxcEC1lCSEgMFRJdEB8WUU4VAgkWGVhEHAVwbWAkLTMjKWpzLCogPitjcjknMXZvMDY0Kj8mcCZ8PkJbQIbAwoDy2I/nxU5BTBdSS0BCRFlUDlpDSUJMUT9tdkREABkGVwQLCk1SCRYdAg1USBAJGQMaFV9QTF5SHwRZIS0xJmhnLjIqa3A/PjgrMnwqcDJ2b3Sy/P68+d1/cn0YQ1hRUVFKRRFLUF9ZXUJNAxgWFlZPVAVaVVgfBF8nLjMCRVsBHhUKBU9AXE5CDxRJUV1BVhgXXkJaGwBdXVFNWj1tOWElZ3xlrujvre7MbGNyKXBpZmRme3ogeGFpbG5zQhILBwFHXEUaS0ZJCBVMVUBdUBcNV0xBVFsdEgoYczwlRkBOUEEJBE9dSwgRWF9bSk0dSRFVFwwV3pif3p6UHBNiOWB5dXJ2a2owaHF5eH5jciI7NzF3bHU0e3Z5OCV8ZVBNQAcdR1xVREsNAhoIAE1KBQAGEVlUHw0bWEEaHHFtel0NWQFFBxwFz6CTwrmSDAMSSRAJBQAGGxpAGAELDRIdMygmJmZ/ZDVqZWgvNG90f3xzNip2b2Z7ej4zLTkzfGUGAA4QAUlEDx0LSFEKDAIcFQxeCFYUVE1anOX1mMWBPDMCWQAZFRAWCwpQCBEdGBwDEkJbV1EXDBVUGxYZWEUcBXBtYCc9Z3x3ZGstIjooIG1qNzM/JzB6dTAsOHlmOz8zEwQfTx9HB0VSS47T8Ijj+FJdUAtWT0dCSFVYAl5HLCctDANRSkBABB0KRQgHDklWDQoBHhFQTBQNCBUYXFVLW1FieyQiKDYja2ohPyludyguPCI3LngudDZ6Y3i97cK479RDTkEcR1xWUVlGSRVPVF1HQV5RBxwSElpDWAleUT96ZwIbEg8GQV8FEgQfBw5KR1lVXxAJUlRaRF0VGFNJXxwFJiAuMCE4ajxqKGhxbqv++7XZ1HF4dy51Ymtra3B/J31aUlNRSEcVDgwMSFFOH0xDUhUKUU5FWlUcAFhBTFE/eXZWREwBHkNHS1tMBglEWEwNCldTX0dQSxtDG1sZBh/bt8an1/NmaWQ/anN4enxhbDZya2FmZHl0JDE9P3lmfyx9TEMGG0ZfVktKDRNJVl1CTRcYBBYaV0wRGRUJHlBfdWt9AhtEQkhWQ1oEUghKDhcMypSW14KFFxoVQBsACQ0NEh05Y3h3d3VqZTsgLi5ud2wjcn1wNyx3bGd0ez4ifmdqc0IGCxUBC0RdDggGGAlBTAcFE1BJEhQaBB0EVgBeHD8kPcWQk8WGpAQLClEIER4cHgMSSBAJAAIGGxpKU19ZHwQdLGNuYSA9ZH14ZWgvNW90YmJ9cDQ9IzM5emM8OjAuO3NCCRcBRl8ABgQaDxZAFkwOUktQldXQkMPmW1ZZBF8nLC4QDQBaBh8TEhgFCFhFSUsNChNAERgXUk8aAwoXHllHHXpxbmEjLDAiJmtwLS0hPSp8czomNndsMTk1KT4hAHJ9AgAMCEZfPUWN9uSO4fpMQ1KXw+yR+OFVVFuf5PKZpYI9DAPHkpXDhKYKBQjNnbLIn4QTHhHRvbDRrYkYFx7bjoulycRhaGej4++v3PJuYWyr6M233sN3enW++P+9/tx8c0KE7/SA38qCzM6PxspPQk2V/OWW+OJUW1qe88KV6KI8MwLHt5PBiIAFBAvPj4vLjK4SHRDaoYrTqLYbFhnZjI/Z8PVgb2ag4uCu3PqtweNsY3K09vSx5Od1dHu8+vm76sFCPE5BFAQVFB8GGA9OV0yG5c6UwuuQ0tCe2N9ZUF9pd3xLRFYBHl4EQVpGRwkWdgzKvabWiZgXGhV2WFRRVVNZHR1tYDcrZ3wcaqzaw6TP6218cxo2MjA/dQV1eDUzf2R9J1BQUV1HSkUMCB4OTldMXUBDRJbNwUdFnuXySUWbirs9DANQVkhABB0Kz7aHyoGPyrim2o6S0Lmd3bim3bGf2obYpunaZjhqZTwgKSApOQYmPiUhcW4OdLLK1b//9bvq+onjwYvS+o7azo3S64rN2YDM/ZXv/5DY9J345p7g1fiNtcWmgsSPvMWnqgsGCcuBgsuIsdeyqNOumNu5ttKpgtugzqLCzqv5yqLH46/E2qri47Tp0rfs/7P6z7ra17XI4bzg7IHj5kc7S0oLGAIICgtNSgpQBxENAlVCW5/265mnsva1nsSSu8CCgM6Ij86whR8WBgnXioAEBNGksQgC2qqb2sXpq97mrMbdoPTspPDBqvfatOPRvODmsenksub6suLThNnphtXnjtLYjuvAhNDIjPDzls7Ukuzzn+3lnevY+aeAxrmNEhbDuq8aEMy8ic6urRIdEEBbQERUXUoYAWdmHNn+z6T6x6PQ96He8WlgbyY7JCEhaXt6ISAvdy4zOS0/LwUTTAAKSggCHxouDhgMBwMvFx0BAxQEEydLT01FTCQqPX0NeQHBmLXDk4rOk4HItZISHRBbQEFGRAIWFUxLShBQNTMhKy0rJzQ8JjgyYi4hIn8yPHxlY2VmbXsHBiFxfDUPFBANARxEXTNLj+b7idTDlfzlUVhXk/LQn97pXlE/+6iCxK60BgkEz6qMzpOwDwIN1aG627aQ07qvG2cXHlxMTSk3J2F+Z6PXwKHI7qnF/qvq17HT1nd6dT4rPyp+ZwUEQoT97UZJUjpEMkiOyMpMQ0QsXihWkPvgWlVOJlAmP/i9oQMOEHkJfQXOiI8JAB5zA2sT1ouoFxoFZRVhGdm1uB1scx9vH2eg9tdrZnkRYRVtteDjcXhnC3sDe7zO7H9ybT1NOUGC1dJFRFs3RzdPh/rPU15BKVktVZ7N5FlQTEAyRALEgIoGCRd6BHIIz5aBDAMBbB5oFtO7mRoVC2YQZhza4thgb3UYahxqrsPybmF/EnwKcLb583R7aQQHJnAmfDYEQ1hBDAAAAgFLRkkYBBoDFVNIUZHl/p/63FhXXhF8anZOAxgBbEBAQkELBglCTENKYF5BEQ5uBAEKFQ8NYREcTCk7J2F+HnVxeGV+c3oQYm05PyYhO3dsdb7U+L/lxbn0+Yb454zK64jU5YLN7Yj845TJ1pXp1JHNx53C8Zvnmfedm8aJus2mm8GmjM6Tps6urRIdEFtdW0JEGgNhGdm4ttjcyqHDyKzl2aDoxq3vxq3P3bXq97Hx4rDC3bzW/rnnx4fK+4zY6YPh5Y3R5Y/t4ofN15X6+Jb2+p3H+p/E9vuQt8OhoAEIB8GLhM2Sq8iVhMm9k9aKrNKdrt6hldi8sdec3qfe+afFy6TIy2gWYG8lKilzaGF4dzo+NjwpeWYGJX0JBUBZRgpES0oHCwYJT1RNRJT9xJPPyVVUWxkUEBJvPCUCAmQXHWYWFAoFCEJCRgwVEhIDAgUEBwYaFRhLXUlWHXoaGXdwaXd2eBRmEH1/eGNhYGIOeA5kZGh1aGpoAHIEUlJST1ZRUDpEMltfXkFdXEQsXihFQURbS09MJlAmLywpDBUXE3l4CgVKSE5MSQ8UdAQFHgIHDWsbGlVVVEwfBFkhLTEmaGc1Myc5OWl2Fn5jYX1gf2d5YnttdWx3a3FmAh1NGUENAURdSg5IR04DDwIVU0hRR5D5wJ/DxVlQX35xc09TABkGBhYXEBsZHA4BDEZeWhAJFhZQUV5fXF0eERxPITUqYX4eHXV6f2Z6f30TYwtgZmF4Z2djBXUBamhvcm1UVz9PP1dVV0RaWV8xQTVdQ0FeQEJDK1sjSE5NUEkoLkJ9DQBBRUFBQgoTcRkYHQIeAAVvHxZZWVhIGwBdXVFNWmxjMTcrNTVlchJzZ35hf398YGN/YHlnZXRudmpvACMCTEMRFwURDwgGGkhRNxZMDlJLUJXDxJPN3pzX3ZjEvTwzAlkAGRARCgVRCxAaHR0CDUNYVlYWDxRDGhUYX0QfBA9sYyY6Zn92a2ouIz0pI2x1NjA+IDF5dD8tO3hhOjwyLAUcThhGBERdSo/20Yn0xord15bK1FdaVQBbQEpOSzE8ZgIbExIUCQRUQU1PCRYPWg0cE1ZLFg8GGxpdQxkGDRIdJyg0JipnfCEpJTkuYG8mOjJzaDU1OSUyJXUheT1/ZH2JwvyF+N9ES0oRSFFdVVhDUghQSUVCRltaChMfGV8nPG0CDQBHXAccEQQLTlIOFx4DElZbRVFbFA1eWFZIWREcVzUjYHkwNzMiNWUxaS1vdG258sy79dmw9NN7dnkkf2RtU1FOQR1HXFVbWUZJHwQKClJLUAFWWVQTAFtAS1BfeWc9GhEOAUNMUEJGCxBfXlhLAxJZR1EWD1BWVEpfRhBGHF5ie2Cq7tSu5sRrZmk0b3R+aGd+cS13bGVhaXZ5LzQ6OkJbQBFGSUQDEEtQXUBPChZSS0JfVhIfAR0XWEEaHHFtegwDSlZGBxxTWlxPVgBWDE4SCxDbs5/elrTRh50eERxHYntzd3JpZD5qc3l4fGFsPDk1N3Fudzp1dHs+I35nbnNCBRtBXkhTS0oOAx0JA0xVFhAeABFZVB8NG1hBGhxxbXpdDVkBRQccBcCUjMyloQwDEkkQCQUBABsaQBgBDwoOE2IyKychZ3xlJGtmaSg1bHVgfXA3LXdsYnR7PTIqODB9WhUQFgFJRA8dC0hRCgwCHBUMXghWFFRNWp/b3pv0kTwzAlkAGRUdEAsKUAgRGBweAxJCW1dRFwwVShsWGVhFHAV2bWAnPWd8d2RrLSI6KCBtajczPycwenUwLDh5ZiksKgUcThhGBERdSo/h8Ivk4k1cUwpRTkdEQVRbA1lGSSguMwJSS0dBBxwFWgsGCUhVDBUAHRBXTRcMBxQbXVJKWFAdeicjLzcgamUgPChpdisvIyM0L38vdzd1Ynuy9f268MiG/dhBSEceRVJbWF1ATxdNSkBBQ1hXBR4cHFhBXg8/Mj1EWQAZFAkEQ1ELEB8AD0lGRlRcEQ5TV1tLXBYZVEhcHXonIy83IDtrM2sraXZvqNPqtMv7sO/sdXR7InlmbGppTEMbQV5XV1dESxkCCAhMVVIdUF9WEQ5VQklWWRgEPyQyFQ0ARE1TQ0kKE0xKQF5LAxJZR1EWD1BWVEpfRhBGHF5ie2Cr5cmi/fJrZmk0b3R+ZGd+cS13bGVtaXZ5LzQ6OkJbQA9GSUQDEEtQW0BPChZSS0dfVhIfAR0XWEEaHHFtegwDSlZGBxxBSUVZTlEBVQ1REwgR0piT35m13JqZHxIdOGN4cXd1amUxa3B4eX1ibSM4NjZ2b3QlenV4PyR/ZG9MQwYaRl9WS0oOAx0JA0xVFhAeABFZVB8NG1hBGhxxbXpdDVkBRQccBc2Ng82NiAwDEkkQCQUBABsaQBgBCAgOE2IyKychZ3xlJGtmaSg1bHVgfXA3LXdsZ3R7PTIqODB9WhUQFgFJRA8dC0hRCgwCHBUML19WFxcZE1tAIF6VmrT3ga3KnoIHCgXBg7vDjaEMAxLXn5bclLrRmZwYFx7VkJ6n79Wl2P9ka2qvwdCrxMJtfHO68tix7O16dXi9/fi51uxDTkGC+dyC8cGO0dZPQk2WxsOWztOT2t6dw9teUT/3vL7HvpkGCQTBtJPPsoTIg4nUiJIRaRkUR1lKSUxTT1odemOr4Nqs7Nau6O9pYG86JjM6Nyd2by11Pis1Nn5nBX2F8eqL5sBES0ohLy0pJEwyXFMUARsYNRgcHFhBJ19eX0oAZmNiBHBzcgoFCGxtag5uZWQQbhgXQlh7Vl5eHgdlHRUCF2MHBAVnDwofaw0MG218cxUUAXUVFg15HRgdfR8KI0M/T0YLCUVSSy1aXl9XTVxTFhIAEFRNWktKSUqYpKouEse+qxYcwLCNCwYJXlhCShILENWomdCbmdyyrNSAmNrP66fC2KPL5azw0qzn1GwyfHMmOjc+MyMQMDQvL39kBEKJ3fqM0/mP1c+C1PSL9sCV/tiW9emQ+tqdw+Ob1oT9n6LGuY3Dv6LCtJnPpIPJlYrVtLrXjLjRmZnWhrfZnJXa7s2nzOeh/eOtz8et0+itz9JzfnGz+fqz4Nm/2sC7xvCD4e6Kx/uA+9KK6uaD0eKK/9uX/OKS2tucwfqfxNf4s4jDoa7Kh7vFp6XKqqkOcAINUkNbV1NQFA1DG05eREkcBWKm2fug+eaizeWvzs9/f3q16Oa86Nmz+sG/x9i5wfa24OyL4sGD0sKAy8GO0M2G0c2Zzc6R8s2YxPWSzP+UtLL3n6bEtYnDh4LOoKfDqJzHtpnejr/SlJPSo5nclpjYgKil0c+q59uv7dmv6+6vzcyq3s608vGzwf697ui/5NC7w8iO3u+Bw+SD0+OP7sCI9cKZ9v6U7vGQ79eQ/faZxqf5haTCoqEGCQRUR1xYSEleDBVrahDVirvQjrvfrIvVqoUdbGMqNzA1NX1nZj08O2M6JzUhMyMxJ3g0NnY0PisuGjoUAAsPOwMJFR8IGA8zX1heQElHSkVXK1sjW53iwpinuPi5n8WEtQcKBUBdXltfFwEAUlBbWFEbVFZRXU8VX1JTECk1Jy5rYAN+bQh5bnUIawppdBMScWxnch1vfxpteB9qT1ZRUVdRUVNKNDcWQE8EAAUDHBYNV0wsWpzq85T/uPuStwMOAcyng8OQtQgHDsiZjdW9pREYF9OykN+eqR4RHNrN1qb56KDL0GplaKLZyqj+z7TfxHZ5dLPg4LPD77jSyEJNQIbc3YPQ9ozm/E5BTInn0Zvn1ZHO61pVWJP38vipgcWttQEIB8C/rsybmsmguQ0cE9aLvtODgBpkFhldT0xWNiRgeWat+dytzO+v9Meo+ue16NW76dqw49G/0+y69caI3vqF1sSA++GM78eJ1e2M8PNQX1YREwQMW0AAXhx+fXpQVQAZfwd1b2lnbWNtZAwDEtWKudKAgRUUG96DttuLiKX5wGEZaWQ0ICY9aXZvHQcRHxUbFRx0e3o3NS85f2R9h/rMhP7hg/vYjOfbiuX+i8r3l9zyktb2ndTqlMDx+LGmx6SFx5yvz7qKzrCvxIyGya2U2pyP1ra1GhUYU1VTSkxiexlhourJo/DArvPmqOPYtv7ftcz6su/YvuHfv93cuufbh+z1gs3+jd7YjNfii+nplNfOkM/wktfAnf7bkqGSXGF0AsW8igZvx5WmbG1sDsmonhJ224m60L2e0oSl256Ipf/Cp/zOoNjtqsrJbmFsqtnct8jPsu3TvsH1ew++3t4oguLiJYbm5iaK6ulOMBMSXApQGhBXTFULERsVGxV8dz0MA1ZKUElDBRILzpOmy5uYEh0QX1VBX1kaAxhoVFxQWCggK2FoZygmJSwaJD9vdBRhZWR/ZmdkCnR7KTImOHxlO1JUU0hRVFc1RUgCAhkcAFJLUJvL7JDq2Z7AxJXbi/uvnsa5m8Krg8iUpcKWgMmWr9Wtutavq9O/iNGPjNu/h9zAw2BvZi0vKTw6aHEXb6r03rLS373u0rHt/7zqw77e0oXf4ofcwYLfwo/80on9/4bzzJrwyZP435fF9p3g/fiOkciHo8a4jcKfhcC9n8qji8uIu9GzthcaFdu5ttKHudiK5qfz3KfFy6L/76L19aTM7LTp0rT/zLDP97ra17Xm2rnVx4fmyID9yovp54js70wyXFMZFg1XTEBUWxYSEhhuPCV7WgBKQAccBVgLBglCTENKEgsQB9G6gdCChhgXHl5RUy8zYHlmZnJxeQ1yf25hbCY+OnBpdnYwMT4/PD1+cXwvARUKQV4+PVZQWUZTWDBCNEJAQl9MQStbI0tPT1BMLyZCDHoQFhAJFRYYdAZwHhweAwMEBm4YbgcCCBUJDghgEmRxcXRvd3R2GmQSe3t6YX99aAx+CGVgZntgbQd3B2xmb0xZVj45SUQFCQ0NDk5XNV5IQV5CRUErW1oVFRQMXydqbVVEDgFXUUlXWwsQcBwBHwMCHQEfABkDGw4VDWZBYBIdMzUjNy0qKDRqcxEwbixsdXK46dey4PCx6cZ4d34lfGVRWVJPRhxEXVBdRkkfBAoKUktQB1ZZVBMAW0BLUF95Zz0aEQ4BQ0xQQkYLEF9eWEsDEllHURYPUFZUSl9GEEYcXmJ7YKX12qDy/6zP+G5hbDdya2BmYHl0Lnpja25ocXwsCQUHQV5HFEVESw4TTldeQ1IVC1FORVpVHxAMHhJfJ3h+TFJHDwZNU0UKE0xKQF5LUhxKEFIWDxTRjY7cg5MfEh04Y3hxcXFqZTFrcHl9dGJtIzg2NnZvdCV6dXg/JH9kb0xDBhpGX1ZLSg4DHQkDTFUEAwcWWFceAhpbQB0dEW57YgxaAEIGHwTApobNu6/LloASHRBLFg8EAgwVGEIeBwwHdG1gMC0hI2VyazhpYG8qN3JrYn92MS91Yml2eTs0KDoOQ1gFBQkVAkRLAh4OT1QJER0BFglZDVUZW0BZm/Oy+aWfAw4BXAccFhAZBglVDxQcBQUeEUdcUlIaAxhZHhEcWzhjeHNoZyI+anN6Z24qJzk1P3BpMjQ6JD11eDMpP3xlBgAOEAEYShxKCEhRTorU0JjG3VFYVw5VQkhKTVBfZDwlEhkWDwZWT0NNCxAJQA8CDVRJEAkEGRRTQRsACxAfWVY2JCxhfiMnKzssZmkkOCxtajczPycwK3sjezt5Zn+72syJ1cxGSUQfSlNbW1pBTBZSS0BCTVlUBBEdH1lGX3E8MwJFWgEeFQoFTFAIERwBDEhZR1ddFg9QVlRKXxceVUtdYnskIig2IzpkMmgqbndspuvVtObysNP7vcL3eXB/Jn1aUFJVSEcfRVJYX19ATx0GFBRQSVYZVFtaHQJZRk0xPHtZAxgTCAdBTl5MRAkWS09DQ1QeEVxAVBUCX1tXT1hDYmxjICIqLmR9E2utxeOq9PByfXC20fm+4Pd7dnm70/G48OKE28tHSkWO2PWN2dqL6sNTXlGdzvKRzd+f/tCYhrM9DAPFmZvNkYgKdFd2AA9IRl5QXlYWD00VW1VPXk8fBGRipN7zrdbHoPPQr8z2quLjtOnSt+z/s/rPtubXu8HVus7ihtjIgvzjgcv2g+Xfje/yU15Rnd7unuv4ncDlmJqk+IyNxpmowZ6NzYS9xJChybO71Jyw0I6a0rml0oS72qS7pd3ypdL8pcfKaxdnbiwtLDUhJnFuDnS/weC8+vl/cn2I+NuFxcCBzPFLRkmI1eSJxcaa6s2T19JaVVifxPf7q6jIuJvFhYDBjLELdwcOTEBcR1RAEQ4X3q6B35ueHhEcVykvNjBmfx1lr/bxrNDGq9TLtOj0scrYsuDbvcHYuuTgiNbNhv/bidvkgcTbiNXlid/+lO7VkOrHker7nMbC+oSbyYO+y62XyZukzKymy7Gly4i41oue0LmU3IKe3Ka52KPApNLNoP3Go/Djr+bbrs7Ncn1wt+zWsMr5vuDkudrPtt3xhtnijdPDjsDzgtfpidTPmO/hnObrkMzSlcfwlIa2+rCvxbmgwIKOzJGgw6+QybO72ZWy0Zu11Li73oO12YaVpc7hp//hr8T1rfHur83CqfH0sdPZsu3EvenkuNzffAJMQwEKEAwDFEpTMTBOiMrGlsXXUVhXGlUlVSFZme2V9p2FAw4BSAd7C3MLz6a7yZSDEh0QQRZoGmwa3YKx2oiJHWxjMGEZGGplKigkLz9vdBQLcyY6NTs8PjZ7dnkuf3JvPU05QQwAAAIBS0ZJA09CXi1dKVEAHBcZEhAUWVBfZDwzEHwOeAZNQ0FNQAgHDkoMAwFsHmgWW1dZUlBUXB4RHFxibXAeaB5kKSknICIiKmxjcjNwf2YIegx6KjI6Mjo2PglDTkEUR0pUNTRGSR8ECQFSSylRkM38kc3OkuLFm7y7PQwDcUtFS0FPSUAKY0NDSV5ZUF0RaRkURFlAGAFnH9qHyqf39Kzc/6Hp7K3g1ajG/7Tr1LDU13R7erz3wrTd37rY6Y3f6FdVgtrojf/zi/nKlc7Zl83llff6WydXXhVyc3oCGwDHnK/Akp/Bs5LKjIsNHBNQQV1RUVIaA0EZUlxTWmJ7YKvd/KDm7WtmaTgoNjtya3C37N+w4u+xw+K6/Pu4y/iH7MuB3cKO5MiP1fWL88CY4fJGkPnAn8PFmPz8LC76r5bFmZvAtKsZHs+km8qUkNOxsNeOmdCFktCRo9Wuv9v7z6fP06H8663E3azn1Kvz0LTa47zqz77f1bXn0Ljb94n03VJXVF6C7cWD7OCC0uOV9NmV/OWSzN2dwvGa5bL4voXCoqEGCQRUR1xYSEleDBVrahDVirvQjrvfrIvVqoXQ/Mmn3/Ss1can9cNpYG8mOyQhIWl7eiEgL3cuMzktPy8FE0wACkoIAh8aLg4YDAcDLxcdAQMUBBMnS05DTkovLykCfA54BsOYqc6Qqc26nce4i96Ou9CPmtGKk9OQpNStvq/9y2FoZy4zPDk5cWNiOTgnfyY7MSU3Jz0rdDgycjA6FxImBhAEDws3DwUZGwwcCy9AQEVDR09GSlsnJgFRP31wTE5QUAYfXQVGSEdODhcMyIqO2oSb3JSr0LCIGRAfSlo4NWB5ZqH+xK7U66z28qnV1Ljwz7zc5LLXz7Lc9rjFxIXbxYb764Pf6oz224X+74r13Zf8zJLs85/DxZPL0viFocWzrsSZtM+GncqqqQ4BDFxfREBQUUYUDWNiGN6YlNiL5WNuYSwxMjc7c2VkOzo5YSQ7NTc+IXg0NzR1ODMzKjoOFRFMVVxJX1teRAMYAAJNLV0pUZH44ZPC1VhXXhVpam9TGw0MU1JRCUZDR05YX0EBU15fHVdbGRVlFWEZ2a2218LkYG9mLTIzODpwZGM6OTh+OTQ0MD8ieTs2N3R+AHIEQoXa6YLQ0UVESwIfGB0dVV9eARYGAx8UHVcJExEYaWxwDkJNTgtNRVRDSwVCQklLVx5ZRl4LWV9ZXQQOGWFgQ0I9";
+<script>const DATA = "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";
 const Sound = (() => {
   let ctx, out; const api = { on: true };
   const ready = () => {
@@ -302,7 +334,7 @@ class MetroMap {
       const w = l.name.length > 3 ? 16 + l.name.length * 11 : 46, g = svg('g', { class: 'badge', fill: l.ink }, this.el), [bx, by] = l.badge;
       svg('rect', { x: bx - w / 2, y: by - 10, width: w, height: 20, fill: l.color }, g);
       svg('text', { x: bx, y: by + 4.5, 'text-anchor': 'middle' }, g).textContent = l.name;
-      return { ...l, track, pos };
+      return { ...l, track, pos, tag: g };
     });
     this.gTrain = svg('g', {}, this.el); this.gStation = svg('g', {}, this.el);
     this.st = lv.stations.map((s, i) => {
@@ -320,11 +352,11 @@ class MetroMap {
     });
   }
   draw(words) {
-    const hit = words.map(() => new Set()); let linked = 0, broken = 0;
-    for (const s of this.segs) {
+    const hit = words.map(() => new Set()); let linked = 0, broken = 0; this.words = words;
+    for (const [k, s] of this.segs.entries()) {
       const a = words[s.a], b = words[s.b], both = a && b, same = both ? [...a].filter(c => b.includes(c)) : [];
       same.forEach(c => { hit[s.a].add(c); hit[s.b].add(c); });
-      s.on.classList.toggle('show', same.length > 0); s.cut.classList.toggle('show', !!both && !same.length);
+      s.on.classList.toggle('show', same.length > 0); s.cut.classList.toggle('show', !!both && !same.length); this.deep?.set(k, same.length ? 1 : both ? -1 : 0);
       if (same.length) linked++; else if (both) broken++;
     }
     this.st.forEach((s, i) => {
@@ -339,49 +371,54 @@ class MetroMap {
         if (on) svg('rect', { x: x0 + k * FS + 1.5, y: s.cy + 9, width: FS - 3, height: 2.4, class: 'mark' }, g);
       });
     });
+    if (this.deep) { this.deep.full = linked / this.segs.length; this.deep.wake(); }
     return { linked, broken, total: this.segs.length };
   }
   point(x, y) { const m = this.el.getScreenCTM().inverse(), p = new DOMPoint(x, y).matrixTransform(m); return [p.x, p.y]; }
-  nearest(x, y, ok) { const p = this.point(x, y); let best = null, d = 44; this.st.forEach((s, i) => { if (!ok(i)) return; const k = Math.min(dist(p, [s.cx, s.cy]), dist(p, [s.x, s.y])); if (k < d) { d = k; best = i; } }); return best; }
-
-  train(kind) { const g = svg('g', { class: 'train ' + kind }, this.gTrain), a = svg('path', {}, g), b = svg('path', {}, g); return { set: pts => { const d = toD(pts); a.setAttribute('d', d); b.setAttribute('d', d); }, end: () => g.remove() }; }
-  async metro(run, view) {
-    this.el.classList.add('running'); this.st.forEach(s => s.g.classList.remove('lit')); this.segs.forEach(s => s.on.classList.remove('show'));
-    const light = i => { const g = this.st[i].g; if (!g.classList.contains('lit')) { g.classList.add('lit'); if (!run.skipped) Sound.play('stop'); if (run.calm) g.scrollIntoView({ block: 'nearest' }); } view?.light(i); };
-    if (view) await view.enter(run);
+  nearest(x, y, ok) {
+    if (this.deep) { const r = this.el.getBoundingClientRect(); let best = null, d = 46; this.st.forEach((s, i) => { if (!ok(i) || !s.at) return; const k = Math.min(dist([x - r.left, y - r.top], s.at), dist([x - r.left, y - r.top], s.at.slice(2))); if (k < d) { d = k; best = i; } }); return best; }
+    const p = this.point(x, y); let best = null, d = 44; this.st.forEach((s, i) => { if (!ok(i)) return; const k = Math.min(dist(p, [s.cx, s.cy]), dist(p, [s.x, s.y])); if (k < d) { d = k; best = i; } }); return best; }
+  train(kind) { if (this.deep) return { set() {}, end() {} }; const g = svg('g', { class: 'train ' + kind }, this.gTrain), a = svg('path', {}, g), b = svg('path', {}, g); return { set: pts => { const d = toD(pts); a.setAttribute('d', d); b.setAttribute('d', d); }, end: () => g.remove() }; }
+  reveal(i) { this.deep ? this.deep.center(i) : this.st[i].g.scrollIntoView({ block: 'nearest' }); }
+  async metro(run) {
+    this.el.classList.add('running'); this.st.forEach(s => s.g.classList.remove('lit')); this.segs.forEach((s, k) => { s.on.classList.remove('show'); this.deep?.set(k, 0); });
+    const light = i => { const g = this.st[i].g; if (!g.classList.contains('lit')) { g.classList.add('lit'); if (!run.skipped) Sound.play('stop'); if (run.calm) this.reveal(i); } };
+    if (this.deep && !run.calm) await this.deep.enter(run, 'metro');
     const held = {}, claim = async i => { if (!this.st[i].hub) return () => {}; while (held[i]) await held[i]; let free; held[i] = new Promise(ok => { free = ok; }); return () => { held[i] = null; free(); }; };
     await Promise.all(this.lines.map(async (l, li) => {
       const mine = this.segs.filter(s => s.line === li);
-      if (run.calm) { light(l.stops[0]); for (const s of mine) { await run.wait(260); s.on.classList.add('show'); light(s.b); } return; }
+      if (run.calm) { light(l.stops[0]); for (const s of mine) { await run.wait(260); s.on.classList.add('show'); this.deep?.set(this.segs.indexOf(s), 1); light(s.b); } return; }
       const t = this.train('slow'); t.set(l.track.cut(l.pos[0] - 14, l.pos[0] + 14)); light(l.stops[0]); let free = await claim(l.stops[0]); await run.wait(500 + li * 160);
       for (const s of mine) {
         const full = s.on.getAttribute('d'), next = await claim(s.b); s.on.classList.add('show');
-        await run.tween(330 + (s.to - s.from) * 7, k => { const p = s.from + (s.to - s.from) * k; t.set(l.track.cut(p - 14, p + 14)); view?.move(li, p); s.on.setAttribute('d', toD(l.track.cut(s.from, Math.max(p, s.from + .1)))); }, easeInOut);
+        await run.tween(330 + (s.to - s.from) * 7, k => { const p = s.from + (s.to - s.from) * k; t.set(l.track.cut(p - 14, p + 14)); this.deep?.move(li, p); s.on.setAttribute('d', toD(l.track.cut(s.from, Math.max(p, s.from + .1)))); }, easeInOut);
         s.on.setAttribute('d', full); free(); free = next; light(s.b); await run.wait(330);
       }
-      free(); t.end(); view?.stop(li);
+      free(); t.end(); this.deep?.stop(li);
     }));
-    this.segs.forEach(s => s.on.classList.add('show')); this.st.forEach(s => s.g.classList.remove('lit')); this.el.classList.remove('running');
-    if (view) await view.leave(run);
+    this.segs.forEach((s, k) => { s.on.classList.add('show'); this.deep?.set(k, 1); }); this.st.forEach(s => s.g.classList.remove('lit')); this.el.classList.remove('running');
+    if (this.deep && !run.calm) await this.deep.leave(run);
   }
   async express(run, onHalt) {
     const l = this.lines[0], first = l.path[0], last = l.path.at(-1), t2 = new Track([[first[0], first[1] - 110], ...l.path, [last[0], last[1] + 140]]), off = 110, L = 66;
     const halts = l.stops.map((s, i) => [s, l.pos[i] + off]), hubs = halts.filter(h => this.st[h[0]].hub);
     this.el.classList.add('express'); this.st.forEach(s => s.g.classList.remove('halt', 'past'));
-    const halt = async i => { this.st[i].g.classList.add('halt'); if (!run.skipped) Sound.play('halt'); if (run.calm) this.st[i].g.scrollIntoView({ block: 'nearest' }); if (onHalt) onHalt(i); await run.wait(950); };
+    const halt = async i => { this.st[i].g.classList.add('halt'); if (!run.skipped) Sound.play('halt'); if (run.calm) this.reveal(i); if (onHalt) onHalt(i); await run.wait(950); };
+    if (this.deep && !run.calm) await this.deep.enter(run, 'express');
     if (run.calm) for (const [i] of hubs) await halt(i);
     else {
       const t = this.train('fast'); let p = 0;
       for (const goal of [...hubs, [null, t2.len + L]]) {
         const from = p, to = goal[1]; if (!run.skipped) Sound.play('fast');
         await run.tween(goal[0] === null ? 620 : 300 + (to - from) * 1.9, k => {
-          p = from + (to - from) * k; t.set(t2.cut(Math.min(p - L, t2.len - .1), Math.max(p, .1)));
+          p = from + (to - from) * k; t.set(this.deep ? [] : t2.cut(Math.min(p - L, t2.len - .1), Math.max(p, .1))); if (this.deep) this.deep.front = p - off;
           for (const [i, q] of halts) if (!this.st[i].hub && p > q) this.st[i].g.classList.add('past');
         }, goal[0] === null ? k => k * k : easeInOut);
         p = to; if (goal[0] !== null) await halt(goal[0]);
       }
       t.end();
     }
+    if (this.deep && !run.calm) await this.deep.leave(run);
     if (!onHalt) { await run.wait(200); this.el.classList.remove('express'); this.st.forEach(s => s.g.classList.remove('halt', 'past')); }
   }
 }
@@ -393,37 +430,85 @@ class Run {
   wait(ms) { return this.skipped ? Promise.resolve() : new Promise(ok => { const done = () => { clearTimeout(t); this.wake.delete(done); ok(); }, t = setTimeout(done, ms); this.wake.add(done); }); }
   tween(ms, step, ease = k => k) { return new Promise(ok => { const t0 = performance.now(); const f = now => { const k = this.skipped ? 1 : Math.min(1, Math.max(0, now - t0) / ms); step(ease(k)); k < 1 ? requestAnimationFrame(f) : ok(); }; this.skipped ? f(0) : requestAnimationFrame(f); }); }
 }
-const DECK = 13, PITCH = .98, FOV = Math.tan(Math.PI / 12), WHITE = [1, 1, 1], grey = v => [v, v, v];
+const DECK = 13, FOV = Math.tan(Math.PI / 12), WHITE = [1, .99, .965];
+const grey = v => { const k = v * (1 - v); return [.15 + .85 * v + .1 * k, .1 + .885 * v - .02 * k, .07 + .88 * v - .4 * k]; }, BLACK = grey(.07), PAPER = [.961, .937, .89], CLAY = [.851, .467, .341];
+const CREAM = [[.965, .925, .85], [.94, .88, .775], [.965, .925, .85], [.9, .815, .68], [.975, .95, .9], [.86, .74, .59]], BRICK = [...CREAM, [.89, .63, .51], [.93, .72, .6], [.8, .49, .37]], COCOA = [...CREAM, [.76, .62, .5], [.68, .53, .43]];
 const LIGHT = (v => v.map(k => k / Math.hypot(...v)))([-.55, .9, .25]);
+const FONT = '-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif';
 const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const mean = ps => ps.reduce((s, p) => [s[0] + p[0] / ps.length, s[1] + p[1] / ps.length, s[2] + p[2] / ps.length], [0, 0, 0]);
+const unit = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+const mean = ps => { const s = [0, 0, 0]; for (const p of ps) { s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; } return s.map(v => v / ps.length); };
 const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
 const basis = (r, u, b, e) => new Float32Array([r[0], u[0], b[0], 0, r[1], u[1], b[1], 0, r[2], u[2], b[2], 0, -dot(r, e), -dot(u, e), -dot(b, e), 1]);
-const mix = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const mix = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = k => k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+const move = (x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx) => new Float32Array([sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, sz, 0, x, y, z, 1]);
+const dice = seed => () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
 class Mesh {
-  constructor() { this.v = []; }
-  get count() { return this.v.length / 11; }
-  face(ps, n, col, kind = -1, arcs) { for (let i = 1; i < ps.length - 1; i++) for (const j of [0, i, i + 1]) this.v.push(...ps[j], ...n, ...col, arcs ? arcs[j] : 0, kind); }
+  constructor() { this.f = new Float32Array(1 << 19); this.n = 0; }
+  get count() { return this.n / 13; }
+  part(f) { const a = this.count; f(); return [a, this.count - a]; }
+  data() { return this.f.slice(0, this.n); }
+  face(ps, n, col, kind = -1, ds, len = 1, tone = 1) {
+    if (this.n + ps.length * 39 > this.f.length) { const g = new Float32Array(this.f.length * 2); g.set(this.f); this.f = g; }
+    const f = this.f; let k = this.n;
+    for (let i = 1; i < ps.length - 1; i++) for (let q = 0; q < 3; q++) { const j = q ? i + q - 1 : 0, p = ps[j]; f[k++] = p[0]; f[k++] = p[1]; f[k++] = p[2]; f[k++] = n[0]; f[k++] = n[1]; f[k++] = n[2]; f[k++] = col[0]; f[k++] = col[1]; f[k++] = col[2]; f[k++] = ds ? ds[j] : 0; f[k++] = len; f[k++] = kind; f[k++] = tone; }
+    this.n = k;
+  }
   hull(rings, col, kind) {
-    const n = rings[0].length, out = (ps, c) => { let m = cross(sub(ps[1], ps[0]), sub(ps[2], ps[0])); const l = Math.hypot(...m) || 1, s = dot(m, sub(mean(ps), c)) < 0 ? -l : l; m = m.map(v => v / s); this.face(ps, m, col, kind); };
+    const n = rings[0].length, out = (ps, c) => { const o = mean(ps); let m = unit(cross(sub(ps[1], ps[0]), sub(ps[2], ps[0]))); if (dot(m, sub(o, c)) < 0) m = m.map(v => -v); this.face(ps, m, typeof col === 'function' ? col(o, m) : col, kind); };
     for (let k = 1; k < rings.length; k++) { const a = rings[k - 1], b = rings[k], c = mean([...a, ...b]); for (let i = 0; i < n; i++) { const j = (i + 1) % n; out([a[i], a[j], b[j], b[i]], c); } }
     out(rings[0], mean(rings[1])); out(rings.at(-1), mean(rings.at(-2)));
   }
   box(x, z, y0, y1, w, d, ang, col, kind) { const c = Math.cos(ang), s = Math.sin(ang), at = y => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [x + i * w / 2 * c - j * d / 2 * s, y, z + i * w / 2 * s + j * d / 2 * c]); this.hull([at(y0), at(y1)], col, kind); }
   drum(x, z, r, y0, y1, col, kind) { const at = y => Array.from({ length: 32 }, (_, i) => [x + r * Math.cos(i * Math.PI / 16), y, z + r * Math.sin(i * Math.PI / 16)]); this.hull([at(y0), at(y1)], col, kind); }
-  sweep(track, prof, col, kind) {
-    const P = track.pts, right = i => { const a = P[i], b = P[i + 1], l = dist(a, b); return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
-    const R = P.slice(1).map((_, i) => right(i)), joint = i => { const a = R[Math.max(0, i - 1)], b = R[Math.min(R.length - 1, i)], m = [a[0] + b[0], a[1] + b[1]], k = 2 / (m[0] * m[0] + m[1] * m[1]); return [m[0] * k, m[1] * k]; };
-    for (let i = 0; i < R.length; i++) { const j0 = joint(i), j1 = joint(i + 1), s0 = track.cum[i], s1 = track.cum[i + 1];
-      prof.forEach((a, k) => { const b = prof[(k + 1) % prof.length], dr = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dr, dy), at = (p, j, q) => [p[0] + j[0] * q[0], q[1], p[1] + j[1] * q[0]];
-        this.face([at(P[i], j0, a), at(P[i], j0, b), at(P[i + 1], j1, b), at(P[i + 1], j1, a)], [R[i][0] * dy / l, -dr / l, R[i][1] * dy / l], col, kind, [s0, s0, s1, s1]); }); }
+  ground(s = 4e3) { this.face([[-s, 0, -s], [s, 0, -s], [s, 0, s], [-s, 0, s]], [0, 1, 0], PAPER); }
+  sweep(pts, prof, col, kind, tone) {
+    const t = new Track(pts), P = t.pts, R = P.slice(1).map((b, i) => { const a = P[i], l = dist(a, b) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
+    const joint = i => { const a = R[Math.max(0, i - 1)], b = R[Math.min(R.length - 1, i)], m = [a[0] + b[0], a[1] + b[1]], k = 2 / (m[0] * m[0] + m[1] * m[1]); return [m[0] * k, m[1] * k]; }, at = (p, j, q) => [p[0] + j[0] * q[0], q[1], p[1] + j[1] * q[0]];
+    for (let i = 0; i < R.length; i++) { const j0 = joint(i), j1 = joint(i + 1), s0 = t.cum[i], s1 = t.cum[i + 1];
+      prof.forEach((a, k) => { const b = prof[(k + 1) % prof.length], dr = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dr, dy); this.face([at(P[i], j0, a), at(P[i], j0, b), at(P[i + 1], j1, b), at(P[i + 1], j1, a)], [R[i][0] * dy / l, -dr / l, R[i][1] * dy / l], col, kind, [s0, s0, s1, s1], t.len, tone); }); }
+    for (const [i, s] of [[0, -1], [P.length - 1, 1]]) { const j = joint(i), r = R[Math.min(i, R.length - 1)]; this.face(prof.map(q => at(P[i], j, q)), [r[1] * s, 0, -r[0] * s], col, kind, prof.map(() => t.cum[i]), t.len, tone); }
+  }
+  deck(pts, y, ink, kind, dark) {
+    this.sweep(pts, [[-5, y - 2.6], [5, y - 2.6], [5, y + 1.3], [4.1, y + 1.3], [4.1, y], [-4.1, y], [-4.1, y + 1.3], [-5, y + 1.3]], ink, kind);
+    for (const o of [-2.2, 2.2]) this.sweep(pts, [[o - .3, y], [o + .3, y], [o + .3, y + .5], [o - .3, y + .5]], ink, kind, dark ? 5 : .55);
+  }
+  text(str, size, put, depth, top, side, kind, weight = 800) {
+    const k = clamp(72 / size, 2, 5), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }), font = `${weight} ${size * k}px ${FONT}`; x.font = font;
+    const W = c.width = Math.ceil(x.measureText(str).width) + 4, H = c.height = Math.ceil(size * k * 1.3), base = Math.round(size * k); x.font = font; x.fillText(str, 2, base);
+    const d = x.getImageData(0, 0, W, H).data, a = (i, j) => d[(j * W + i) * 4 + 3] / 255, P = (i, j, h) => put((i - 2) / k, (j - base) / k, h), up = unit(sub(P(0, 0, 1), P(0, 0, 0)));
+    for (let j = 0; j < H - 1; j++) for (let i = 0, run = -1; i < W; i++) {
+      const v = i < W - 1 ? [a(i, j), a(i + 1, j), a(i + 1, j + 1), a(i, j + 1)] : [0, 0, 0, 0], full = v[0] >= .5 && v[1] >= .5 && v[2] >= .5 && v[3] >= .5;
+      if (full) { if (run < 0) run = i; continue; }
+      if (run >= 0) { this.face([P(run, j, depth), P(i, j, depth), P(i, j + 1, depth), P(run, j + 1, depth)], up, top, kind); run = -1; }
+      if (v[0] < .5 && v[1] < .5 && v[2] < .5 && v[3] < .5) continue;
+      const q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], ring = [], cutAt = [];
+      for (let m = 0; m < 4; m++) { const n = (m + 1) % 4, s = v[m] >= .5, e = v[n] >= .5; if (s) ring.push(q[m]); if (s !== e) { const t = (.5 - v[m]) / (v[n] - v[m]), p = [mix(q[m][0], q[n][0], t), mix(q[m][1], q[n][1], t)]; ring.push(p); cutAt.push([p, s]); } }
+      this.face(ring.map(p => P(...p, depth)), up, top, kind);
+      const o = [ring.reduce((s, p) => s + p[0], 0) / ring.length, ring.reduce((s, p) => s + p[1], 0) / ring.length];
+      cutAt.forEach(([p, leaving], m) => { if (!leaving) return; const e = cutAt[(m + 1) % cutAt.length][0], w = [P(...p, 0), P(...e, 0), P(...e, depth), P(...p, depth)]; let n = unit(cross(sub(w[1], w[0]), sub(w[2], w[0]))); if (dot(n, sub(P(...o, 0), w[0])) > 0) n = n.map(z => -z); this.face(w, n, side, kind); });
+    }
+    return (W - 4) / k;
+  }
+  tube(frames, w, t, col, kind) {
+    const N = frames.length, T = frames.map((_, i) => unit(sub(frames[Math.min(N - 1, i + 1)].p, frames[Math.max(0, i - 1)].p))), S = frames.map((f, i) => unit(cross(T[i], f.n))), at = (i, a, b) => frames[i].p.map((v, j) => v + S[i][j] * a + frames[i].n[j] * b), d = [0]; for (let i = 1; i < N; i++) d.push(d[i - 1] + Math.hypot(...sub(frames[i].p, frames[i - 1].p)));
+    const h = w / 2, sides = [[-h, t, h, t], [h, 0, -h, 0], [h, t, h, 0], [-h, 0, -h, t]];
+    for (let i = 1; i < N; i++) { const s = unit(S[i].map((v, j) => v + S[i - 1][j])), n = unit(frames[i].n.map((v, j) => v + frames[i - 1].n[j])), out = [n, n.map(v => -v), s, s.map(v => -v)]; sides.forEach(([a, b, c, e], k) => this.face([at(i - 1, a, b), at(i - 1, c, e), at(i, c, e), at(i, a, b)], out[k], col, kind, [d[i - 1], d[i - 1], d[i], d[i]], d[N - 1])); }
+    return d;
+  }
+  static wide(str, size, weight = 800) { const x = document.createElement('canvas').getContext('2d'); x.font = `${weight} ${size}px ${FONT}`; return x.measureText(str).width; }
+  town([x0, x1, z0, z1], seed, free, step = 50, high = 64, tints = BRICK) {
+    const rnd = dice(seed);
+    for (let x = x0; x < x1; x += step) for (let z = z0; z < z1; z += step) {
+      const col = tints[Math.floor(rnd() * tints.length)], cx = x + rnd() * step / 3, cz = z + rnd() * step / 3, w = step * (.5 + rnd() * .3), d = step * (.5 + rnd() * .3), tall = rnd(), luck = rnd(), near = free(cx, cz, w / 2, d / 2); if (near < 0 || luck < .3) continue;
+      const top = Math.min(9 + tall * tall * high, 16 + near * .6); this.box(cx, cz, 0, top, w, d, 0, col, -3); if (tall > .5) this.box(cx, cz, top, top + 3 + tall * 4, w * .5, d * .5, 0, col, -3);
+    }
   }
 }
 function carriage(m, ink, head) {
-  const half = [[3.4, .4], [4, 1.2], [4, 6.2], [3.1, 8], [1.6, 8.6]], prof = [...half, ...half.map(([z, y]) => [-z, y]).reverse()], ring = (x, w = 1, t = 1) => prof.map(([z, y]) => [x, y * t, z * w]);
-  const end = head ? 6.4 : 9;
+  const half = [[3.4, .4], [4, 1.2], [4, 6.2], [3.1, 8], [1.6, 8.6]], prof = [...half, ...half.map(([z, y]) => [-z, y]).reverse()], ring = (x, w = 1, t = 1) => prof.map(([z, y]) => [x, y * t, z * w]), end = head ? 6.4 : 9;
   m.hull(head ? [ring(-9), ring(6.4), ring(8.4, .93, .95), ring(9.6, .78, .82)] : [ring(-9), ring(9)], grey(.93));
   for (const s of [-1, 1]) {
     const z = 4.05 * s, side = (x0, x1, y0, y1, col, d = 0) => m.face([[x0, y0, z + d * s], [x1, y0, z + d * s], [x1, y1, z + d * s], [x0, y1, z + d * s]], [0, 0, s], col);
@@ -434,151 +519,242 @@ function carriage(m, ink, head) {
   for (const x of [-4.6, head ? 2.6 : 4.6]) m.box(x, 0, 8.5, 9.4, 5, 3.4, 0, grey(.7));
   if (!head) return;
   const front = (z0, z1, y0, y1, col, x = 9.66) => m.face([[x, y0, z0], [x, y0, z1], [x, y1, z1], [x, y1, z0]], [1, 0, 0], col);
-  front(-2.9, 2.9, 1.1, 2.6, ink); front(-2.7, 2.7, 3, 5.9, grey(.1));
-  for (const z of [-2.1, 2.1]) front(z - .55, z + .55, 1.45, 2.25, WHITE, 9.7);
+  front(-2.9, 2.9, 1.1, 2.6, ink); front(-2.7, 2.7, 3, 5.9, grey(.1)); for (const z of [-2.1, 2.1]) front(z - .55, z + .55, 1.45, 2.25, WHITE, 9.7);
+}
+function bullet(m, head) {
+  const half = [[2.6, .3], [3.9, 1.1], [4.3, 3.4], [3.9, 6], [2.7, 7.9], [1.2, 8.7]], prof = [...half, ...half.map(([z, y]) => [-z, y]).reverse()], ring = (x, w = 1, t = 1) => prof.map(([z, y]) => [x, y * t + (1 - t) * .3, z * w]);
+  if (head) m.hull([ring(-12), ring(-1), ring(3, .98, .97), ring(7, .9, .84), ring(10.5, .74, .62), ring(13, .5, .4), ring(14.4, .22, .22)], (o, n) => o[0] > 3 && o[0] < 7 && n[1] > .3 && Math.abs(o[2]) < 3.4 ? grey(.1) : o[0] > 7 && n[1] < .55 && o[1] < 2.6 ? grey(.45) : grey(.97));
+  else { m.hull([ring(-12), ring(12)], grey(.97)); for (const x of [-12.6, 12.6]) m.box(x, 0, 1, 7.4, 1.2, 5.4, 0, grey(.3)); }
+  for (const s of [-1, 1]) { const side = (x0, x1, y0, y1, col, k = 0) => m.face([[x0, y0, s * (4.36 - (y0 - 3.4) * .154 + k)], [x1, y0, s * (4.36 - (y0 - 3.4) * .154 + k)], [x1, y1, s * (4.36 - (y1 - 3.4) * .154 + k)], [x0, y1, s * (4.36 - (y1 - 3.4) * .154 + k)]], [0, .15, s], col);
+    side(-12, head ? 0 : 12, 3.5, 3.95, grey(.2)); for (let x = -10.4; x < (head ? -1.6 : 10); x += 2.6) side(x, x + 1.7, 4.5, 5.9, grey(.13)); }
+  m.box(-3, 0, 8.4, 9.2, 7, 3, 0, grey(.8));
 }
 
 const VERT = `#version 300 es
-in vec3 p;in vec3 n;in vec3 c;in vec2 a;uniform mat4 VP,LP,M;uniform float rise;out vec3 w;out vec3 q;out float s;flat out vec3 N;flat out vec3 C;flat out int K;
-void main(){vec4 o=M*vec4(p,1.);o.y*=max(rise,.02);w=o.xyz;N=normalize(mat3(M)*n);C=c;s=a.x;K=int(a.y);q=(LP*vec4(w+N*.7,1.)).xyz*.5+.5;gl_Position=VP*o;}`;
+in vec3 p;in vec3 n;in vec3 c;in vec4 a;uniform mat4 VP,LP,M;uniform float rise,grow;out vec3 w;out vec3 q;out vec2 s;flat out vec3 N;flat out vec3 C;flat out float T;flat out int K;
+void main(){K=int(a.z);vec4 o=M*vec4(p,1.);o.y*=K==-3?max(grow,.002):max(rise,.02);w=o.xyz;N=normalize(mat3(M)*n);C=c;s=a.xy;T=a.w;q=(LP*vec4(w+N*.7,1.)).xyz*.5+.5;gl_Position=VP*o;}`;
 const FRAG = `#version 300 es
-precision highp float;precision highp sampler2DShadow;in vec3 w;in vec3 q;in float s;flat in vec3 N;flat in vec3 C;flat in int K;
-uniform float rise,head[4],far;uniform vec3 ink[4],sun,eye;uniform vec2 tone;uniform sampler2DShadow dark;out vec4 o;
-void main(){vec3 c=C;if(K>=0)c=(s<=head[K]?ink[K]:vec3(.85))*mix(vec3(1.),C,rise);else if(K==-2)c=mix(vec3(1.),C,rise);
-c=tone.x+c*tone.y;float d=dot(N,sun),l=.64+.36*max(d,0.)/sun.y,t=0.;
+precision highp float;precision highp sampler2DShadow;in vec3 w;in vec3 q;in vec2 s;flat in vec3 N;flat in vec3 C;flat in float T;flat in int K;
+uniform float rise,grow,on[64],tail[8];uniform vec2 haze;uniform float tone;uniform vec3 sun,eye;const vec3 paper=vec3(.961,.937,.89);uniform int cut;uniform sampler2DShadow dark;out vec4 o;
+void main(){vec3 c=C;float r=K==-3?min(1.,grow*5.):rise;
+if(K>=0){float v=on[K],t=s.x/s.y;if(cut==1){if(t>v||t<tail[K])discard;c*=T;}else{if(v<0.&&abs(s.x-s.y*.5)<-v*3.4)discard;c=(t<v?C:vec3(.85,.8,.71))*mix(1.,T,r);}}else if(K<-1)c=mix(paper,C,r);
+c=mix(c,vec3(1.,.99,.965),tone);float d=dot(N,sun),l=min(1.,.64+.36*max(d,0.)/sun.y),t=0.;
 if(d>.05&&all(greaterThan(q,vec3(0.)))&&all(lessThan(q,vec3(1.)))){for(int i=0;i<4;i++)t+=texture(dark,vec3(q.xy+(vec2(i&1,i>>1)-.5)/2048.,q.z));t=1.-t*.25;}
-if(K==-2){l=mix(1.,l,.62);t*=.8;}l=mix(1.,l,min(1.,rise*6.));c*=min(l,1.)-.2*t*rise;o=vec4(mix(c,vec3(1.),smoothstep(far*1.25,far*1.62,distance(w,eye))),1.);}`;
-
-class Scene {
-  static open(map, stage) { try { return new Scene(map, stage); } catch (e) { return null; } }
-  constructor(map, stage) {
-    this.map = map; this.stage = stage; const lv = map.lv;
-    this.canvas = h('canvas'); const gl = this.gl = this.canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }); if (!gl) throw 0;
-    this.names = svg('svg', { class: 'map running names' }); this.el = h('div', { className: 'scene' }, this.canvas, this.names); this.el.setAttribute('aria-hidden', 'true');
-    this.st = map.st.map(s => { const g = svg('g', { class: 'st' + (s.given ? ' given' : '') }, this.names); g.append(s.text.cloneNode(true)); return { ...s, tag: g, lit: 0, on: false }; });
-    this.lines = map.lines.map(l => { const from = l.pos[0], to = l.loop ? l.track.len : l.pos.at(-1), pts = l.track.cut(from, to).filter((p, i, a) => !i || dist(p, a[i - 1]) > .05); return Scene.bend({ ink: rgb(l.color), loop: l.loop, from, track: new Track(pts), head: 0, busy: true }); });
-    this.build(lv); this.setup();
-    this.tilt = 0; this.cam = null; this.slow = 0; this.ratio = Math.min(2, devicePixelRatio || 1);
-    this.canvas.addEventListener('webglcontextlost', () => this.close());
-    this.tray = stage.nextElementSibling; this.below = this.tray.offsetTop >= stage.offsetTop + stage.offsetHeight - 1; if (this.below) this.tray.classList.add('low');
-    stage.parentNode.append(this.el); this.measure(); this.watch = new ResizeObserver(() => this.measure()); this.watch.observe(stage);
-    this.last = performance.now(); this.frame(this.last);
+if(K<-1){float k=K==-3?mix(.3,.62,min(1.,grow)):.62;l=mix(1.,l,k);t*=.5+.5*k;}l=mix(1.,l,min(1.,r*6.));c*=1.-(1.-l+.2*t)*vec3(.86,1.,1.14);o=vec4(mix(c,paper,smoothstep(haze.x,haze.y,distance(w,eye))),1.);}`;
+const Core = {
+  get() {
+    if (this.gl && !this.gl.isContextLost()) return this;
+    const canvas = this.canvas = h('canvas'), gl = this.gl = canvas.getContext('webgl2', { antialias: true, alpha: false }); if (!gl) throw new Error('webgl2');
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); const v = View.now; setTimeout(() => { if (gl.isContextLost() && v && v === View.now) v.fail(); }, 2500); });
+    canvas.addEventListener('webglcontextrestored', () => { try { this.setup(); View.now?.send(); } catch (e) { View.now?.fail(); } });
+    this.setup(); return this;
+  },
+  setup() {
+    const gl = this.gl, p = gl.createProgram(); for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s); }
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link'); gl.useProgram(p);
+    const u = this.u = {}; for (const n of ['VP', 'LP', 'M', 'rise', 'grow', 'on', 'tail', 'haze', 'tone', 'sun', 'eye', 'cut', 'dark']) u[n] = gl.getUniformLocation(p, n);
+    this.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.buf); [['p', 3, 0], ['n', 3, 3], ['c', 3, 6], ['a', 4, 9]].forEach(([n, k, o]) => { const i = gl.getAttribLocation(p, n); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, k, gl.FLOAT, false, 52, o * 4); });
+    const t = this.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, 2048, 2048, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    this.fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, t, 0); if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('shadow');
+    gl.enable(gl.DEPTH_TEST); gl.clearColor(...PAPER, 1); gl.uniform1i(u.dark, 0);
   }
+};
+class View {
+  static ready() { if (View.off) return false; try { return !!Core.get(); } catch (e) { return false; } }
+  static open(...a) { if (!View.ready()) return null; try { return new this(...a); } catch (e) { const v = View.now, f = v?.onfail; v?.close(); f?.(); return null; } }
+  constructor(host) {
+    View.now?.close(); View.now = this; this.core = Core.get(); this.ratio = Math.min(2, devicePixelRatio || 1, View.sharp || 2); this.host = host; this.w = this.h = 0; this.until = 0; this.slow = 0; this.on = new Float32Array(64); this.tail = new Float32Array(8);
+    this.el = h('div', { className: 'view' }, this.core.canvas); this.watch = new ResizeObserver(() => this.measure());
+  }
+  load(mesh) { this.mesh = mesh.data(); this.send(); }
+  send() { const gl = this.core.gl; gl.bindBuffer(gl.ARRAY_BUFFER, this.core.buf); gl.bufferData(gl.ARRAY_BUFFER, this.mesh, gl.STATIC_DRAW); this.wake(); }
+  start() { this.watch.observe(this.host); this.measure(); }
+  measure() {
+    const w = this.host.clientWidth, h = this.host.clientHeight; if (!w || !h || this.closed) return;
+    const c = this.core.canvas, a = Math.round(w * this.ratio), b = Math.round(h * this.ratio), was = this.h; this.w = w; this.h = h; if (c.width !== a || c.height !== b) { c.width = a; c.height = b; }
+    this.layout?.(was); this.paint(); this.wake();
+  }
+  wake(ms = 500) { this.until = Math.max(this.until, performance.now() + ms); if (!this.ticking && !this.closed) { this.ticking = true; this.clock = performance.now(); requestAnimationFrame(t => this.tick(t)); } }
+  tick(now) {
+    if (this.closed) return; const dt = clamp(now - this.clock, 0, 250); this.clock = now;
+    if (dt > 45 && dt < 250 && ++this.slow > 20) { if (this.ratio > 1) { View.sharp = this.ratio = 1; this.slow = 0; this.measure(); } else if (this.slow > 70) return this.fail(); }
+    const busy = this.step(Math.min(dt, 100)); if (this.w) this.paint(); if (busy || now < this.until) requestAnimationFrame(t => this.tick(t)); else this.ticking = false;
+  }
+  shoot({ x, y = 0, z, scale, pitch, yaw = 0, shift = 0, fov = FOV, haze = [1.25, 1.62], reach = 520, sun = LIGHT }) {
+    const { gl, u } = this.core, far = this.far = this.h / (2 * scale * fov), ct = Math.cos(pitch), st = Math.sin(pitch), cp = Math.cos(yaw), sp = Math.sin(yaw), back = [st * sp, ct, st * cp], at = [x, y, z], eye = at.map((v, i) => v + back[i] * far), near = far * .2, end = far * 5;
+    const P = new Float32Array([this.h / this.w / fov, 0, 0, 0, 0, 1 / fov, 0, 0, 0, shift * 2 / this.h, -(end + near) / (end - near), -1, 0, 0, -2 * end * near / (end - near), 0]), VP = this.VP = mul(P, basis([cp, 0, -sp], [-ct * sp, st, -ct * cp], back, eye));
+    const R = Math.ceil(clamp(Math.max(this.w / 2, this.h / 2 / Math.max(ct, .4)) / scale * 1.25, 120, reach) / 40) * 40, lr = unit(cross([0, 0, -1], sun)), lu = cross(sun, lr), cell = R / 1024, snap = v => Math.round(v / cell) * cell, a = snap(dot(lr, at)), b = snap(dot(lu, at)), c = dot(sun, at);
+    const LP = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / 1200, 0, -a / R, -b / R, c / 1200, 1]), basis(lr, lu, sun, [0, 0, 0]));
+    gl.uniform1fv(u.on, this.on); gl.uniform1fv(u.tail, this.tail); gl.uniform2f(u.haze, far * haze[0], far * haze[1]); gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.sun, sun); gl.uniformMatrix4fv(u.LP, false, LP); gl.uniform1i(u.cut, this.cut ? 1 : 0);
+    gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, this.core.fbo); gl.viewport(0, 0, 2048, 2048); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); gl.uniformMatrix4fv(u.VP, false, LP); this.draw();
+    gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, this.core.tex); gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(u.VP, false, VP); this.draw();
+  }
+  put([a, n], M, { fade = 0, rise = 1, grow = 1 } = {}) { const { gl, u } = this.core; gl.uniformMatrix4fv(u.M, false, M); gl.uniform1f(u.tone, fade); gl.uniform1f(u.rise, rise); gl.uniform1f(u.grow, grow); gl.drawArrays(gl.TRIANGLES, a, n); }
+  car(part, a, b, y, k = 1, flip = 1) { const d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, f = k * flip / d, dx = (a[0] - b[0]) * f, dz = (a[1] - b[1]) * f; this.put(part, new Float32Array([dx, 0, dz, 0, 0, k, 0, 0, -dz, 0, dx, 0, (a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2, 1])); }
+  project(x, y, z) { const m = this.VP, w = m[3] * x + m[7] * y + m[11] * z + m[15]; return [((m[0] * x + m[4] * y + m[8] * z + m[12]) / w * .5 + .5) * this.w, (.5 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w * .5) * this.h, this.far / w]; }
+  sort(rows, on = true) {
+    const kept = []; rows.sort((a, b) => b.y - a.y);
+    for (const r of rows) { const hide = on && (r.lost || kept.some(q => r.x < q.x + q.W && q.x < r.x + r.W && Math.abs(r.y - q.y) < (r.H + q.H) / 2 + (r.s.off ? 2 : 0))); if (hide !== !!r.s.off) { r.s.off = hide; r.tag.classList.toggle('off', hide); } if (!hide) kept.push(r); }
+  }
+  fail() { View.off = true; const f = this.onfail; this.close(); f?.(); }
+  close() { if (this.closed) return; this.closed = true; this.watch?.disconnect(); this.shut?.(); this.el?.remove(); if (View.now === this) View.now = null; }
+}
+class City extends View {
+  constructor(map, stage) {
+    super(stage); const lv = map.lv; this.map = map; this.stage = stage; this.calm = calm(); this.rise = this.calm ? 1 : 0; this.grow = 0; this.tilt = 0; this.spur = 0; this.shift = 0; this.mode = null; this.full = 0; this.goal = new Float32Array(64);
+    this.lines = map.lines.map(l => { const from = l.pos[0], to = l.loop ? l.track.len : l.pos.at(-1), pts = l.track.cut(from, to).filter((p, i, a) => !i || dist(p, a[i - 1]) > .05); return City.bend({ ink: rgb(l.color), loop: l.loop, from, track: new Track(pts), head: 0, busy: true }); });
+    this.segs = map.segs.map(s => ({ line: s.line, from: s.from - this.lines[s.line].from, to: s.to - this.lines[s.line].from }));
+    this.st = map.st.map(s => ({ ...s, tag: s.g, ring: 0, core: 0, pop: 0 })); this.badges = map.lines.map(l => ({ tag: l.tag, x: l.badge[0], y: l.badge[1] }));
+    this.build(lv);
+    this.box = map.el.getAttribute('viewBox'); map.el.removeAttribute('viewBox'); map.el.classList.add('deep'); this.el.append(map.el); this.room = h('div', { className: 'room' }, this.el);
+    stage.classList.add('deep'); stage.replaceChildren(this.room); map.deep = this; stage.scrollTop = 0;
+    this.seen = new MutationObserver(() => this.wake(700)); this.seen.observe(map.el, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    this.roll = () => this.wake(250); stage.addEventListener('scroll', this.roll, { passive: true });
+    this.onfail = () => { map.el.setAttribute('viewBox', this.box); map.el.classList.remove('deep'); map.el.querySelectorAll('[transform]').forEach(e => e.removeAttribute('transform')); map.el.querySelectorAll('.off').forEach(e => e.classList.remove('off')); stage.replaceChildren(map.el); };
+    this.start();
+  }
+  shut() { this.seen?.disconnect(); if (!this.stage) return; this.stage.removeEventListener('scroll', this.roll); this.stage.classList.remove('deep'); this.map.deep = null; }
   static at(l, s) { const t = l.track; if (l.loop) return t.at((s % t.len + t.len) % t.len); if (s >= 0 && s <= t.len) return t.at(s);
     const [a, b] = s < 0 ? [t.pts[1], t.pts[0]] : [t.pts.at(-2), t.pts.at(-1)], d = s < 0 ? -s : s - t.len, k = d / dist(a, b); return [b[0] + (b[0] - a[0]) * k, b[1] + (b[1] - a[1]) * k]; }
   static bend(l) {
-    const t = l.track, w = 9.5, soft = s => mean([-1, -.75, -.5, -.25, 0, .25, .5, .75, 1].map(k => [...Scene.at(l, s + k * w), 0])).slice(0, 2), S = [0, t.len];
+    const t = l.track, w = 9.5, soft = s => mean([-1, -.75, -.5, -.25, 0, .25, .5, .75, 1].map(k => [...City.at(l, s + k * w), 0])).slice(0, 2), S = [0, t.len];
     for (const c of t.cum.slice(1, -1)) for (let k = -10; k <= 10; k++) S.push(clamp(c + k * 1.2, 0, t.len));
     const at = [...new Set(S.map(s => +s.toFixed(2)))].sort((a, b) => a - b).filter((s, i, a) => !i || s - a[i - 1] > .3), n = new Track(at.map(soft)); n.cum = at; n.len = at.at(-1); return { ...l, track: n };
   }
 
   build(lv) {
-    const m = new Mesh(), [W, H] = lv.size, ways = [], part = f => { const a = m.count; f(); return [a, m.count - a]; };
-    this.world = part(() => {
-      m.face([[-2e3, 0, -2e3], [2e3, 0, -2e3], [2e3, 0, 2e3], [-2e3, 0, 2e3]], [0, 1, 0], WHITE);
+    const m = new Mesh(), [W, H] = lv.size, ways = [], piers = (l, a, b, kind) => { for (let s = a; s < b; s += 24) { const p = City.at(l, s), q = City.at(l, s + .5); m.box(p[0], p[1], 0, DECK - 2.6, 2.4, 5, Math.atan2(q[1] - p[1], q[0] - p[0]), grey(.8), kind); } };
+    this.world = m.part(() => {
+      m.ground();
       this.lines.forEach((l, i) => {
-        const y = DECK + i * .06, deck = [[-5, y - 2.6], [5, y - 2.6], [5, y + 1.3], [4.1, y + 1.3], [4.1, y], [-4.1, y], [-4.1, y + 1.3], [-5, y + 1.3]], rail = o => [[o - .3, y], [o + .3, y], [o + .3, y + .5], [o - .3, y + .5]];
-        const lay = (t, col, kind) => { m.sweep(t, deck, col, kind); for (const o of [-2.2, 2.2]) m.sweep(t, rail(o), col.map(c => c * .55), kind); ways.push(t); };
-        lay(l.track, WHITE, i);
-        if (!l.loop) for (const e of [0, l.track.len]) { const a = Scene.at(l, e), b = Scene.at(l, e ? e + 38 : -38); lay(new Track([a, b]), grey(.85), -2); }
-        for (let s = l.loop ? 12 : -26; s < l.track.len + (l.loop ? 0 : 30); s += 24) { const p = Scene.at(l, s), q = Scene.at(l, s + .5); m.box(p[0], p[1], 0, DECK - 2.6, 2.4, 5, Math.atan2(q[1] - p[1], q[0] - p[0]), grey(.8), -2); }
+        l.y = DECK + i * .06; l.dark = l.ink[0] + l.ink[1] + l.ink[2] < .6;
+        this.segs.forEach((s, k) => { if (s.line === i) m.deck(l.track.cut(s.from, s.to).filter((p, j, a) => !j || dist(p, a[j - 1]) > .02), l.y, l.ink, k, l.dark); }); ways.push(l.track);
+        if (!l.loop) for (const e of [0, l.track.len]) { const t = [City.at(l, e), City.at(l, e ? e + 38 : -38)]; m.deck(t, l.y, grey(.85), -2); ways.push(new Track(t)); }
+        piers(l, l.loop ? 12 : -26, l.track.len + (l.loop ? 0 : 30), -2);
       });
       for (const s of lv.stations) {
         const p = [s.x, s.y]; m.drum(s.x, s.y, s.hub ? 8 : 4, 0, DECK - 1, grey(.8), -2); if (s.hub) continue;
-        const l = this.lines.reduce((a, b) => dist(b.track.at(b.track.near(p)), p) < dist(a.track.at(a.track.near(p)), p) ? b : a), k = l.track.near(p), a = Scene.at(l, k - 1), b = Scene.at(l, k + 1), d = dist(a, b), ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d;
-        const L = Math.min(13, ...l.track.cum.slice(1, -1).map(c => Math.abs(c - k) + 1));
-        for (const o of [-8, 8]) m.box(s.x - uy * o, s.y + ux * o, DECK - 1.4, DECK + 1.6, L * 2, 4.4, Math.atan2(uy, ux), grey(.93), -2);
+        const off = l => dist(l.track.at(l.track.near(p)), p), l = this.lines.reduce((a, b) => off(b) < off(a) ? b : a), k = l.track.near(p), a = City.at(l, k - 1), b = City.at(l, k + 1), d = dist(a, b), ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d;
+        const L = Math.min(13, ...lv.lines.flatMap(n => n.path.slice(1, -1)).map(c => dist(c, p) + 1)); for (const o of [-8, 8]) m.box(s.x - uy * o, s.y + ux * o, DECK - 1.4, DECK + 1.6, L * 2, 4.4, Math.atan2(uy, ux), grey(.93), -2);
       }
-      let seed = 7 + H; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-      for (let x = -170; x < W + 170; x += 27) for (let z = -190; z < H + 150; z += 27) {
-        const cx = x + rnd() * 9, cz = z + rnd() * 9, w = 11 + rnd() * 10, d = 11 + rnd() * 10, tall = rnd(), skip = rnd() < .22, near = Math.min(...ways.map(t => dist(t.at(t.near([cx, cz])), [cx, cz]))) - Math.hypot(w, d) / 2;
-        if (skip || near < 9 || this.st.some(s => Math.abs(s.cx - cx) < 26 + w / 2 && Math.abs(s.cy - cz) < 8 + d / 2)) continue;
-        const top = Math.min(6 + tall * tall * 44, 8 + near * .5); m.box(cx, cz, 0, top, w, d, 0, grey(.955), -2); if (tall > .5) m.box(cx, cz, top, top + 2 + tall * 3, w * .5, d * .5, 0, grey(.955), -2);
-      }
+      if (lv.namePos) { const [x, y] = lv.namePos; m.text(lv.title, 34, (u, v, w) => [x + u, w, y + v], 6, BLACK, [.8, .62, .47], -2, 700); m.text(lv.latin, 13, (u, v, w) => [x + 1 + u, w, y + 20 + v], 1.6, grey(.46), grey(.7), -2, 500); }
     });
-    const rim = (r, col, y0, y1) => part(() => m.drum(0, 0, r, y0, y1, col));
-    this.parts = { hub: [part(() => { m.drum(0, 0, 11.3, DECK - 1.6, DECK + 1.5, grey(.07)); m.drum(0, 0, 8.7, DECK, DECK + 1.6, WHITE); m.drum(0, 0, 5.8, DECK, DECK + 1.7, grey(.07)); }), rim(3.2, WHITE, DECK, DECK + 1.8)],
-      dot: [rim(6, grey(.07), DECK - 1.6, DECK + 1.5), rim(4, WHITE, DECK, DECK + 1.6)], cars: this.lines.map(l => [part(() => carriage(m, l.ink, true)), part(() => { carriage(m, l.ink, false); for (const x of [-9.6, 9.6]) m.box(x, 0, 1, 7.4, 1.4, 5, 0, grey(.3)); })]) };
-    this.data = new Float32Array(m.v);
+    const l0 = this.lines[0], far = 700; this.out = l0.loop ? null : m.part(() => { for (const [a, b] of [[-38, -far], [l0.track.len + 38, l0.track.len + far]]) { const t = [City.at(l0, a), City.at(l0, b)]; m.deck(t, DECK, grey(.85), -2); ways.push(new Track(t)); piers(l0, Math.min(a, b) + 6, Math.max(a, b), -2); } });
+    const clear = [...this.st.map(s => [s.cx - 26, s.cy - 8, s.cx + 26, s.cy + 8]), ...lv.lines.map(l => [l.badge[0] - 26, l.badge[1] - 10, l.badge[0] + 26, l.badge[1] + 10])]; if (lv.namePos) clear.push([lv.namePos[0] - 2, lv.namePos[1] - 32, lv.namePos[0] + 78, lv.namePos[1] + 54]);
+    this.town = m.part(() => m.town([-200, W + 200, -230, H + 170], 7 + H, (x, z, w, d) => clear.some(c => x + w > c[0] && x - w < c[2] && z + d > c[1] && z - d < c[3]) ? -1 : Math.min(...ways.map(t => dist(t.at(t.near([x, z])), [x, z]))) - Math.hypot(w, d) - 10, 50, 64, lv.lines.some(l => l.ink && /^#F4/i.test(l.color)) ? COCOA : BRICK));
+    const drum = (r, col, y0, y1) => m.part(() => m.drum(0, 0, r, y0, y1, col));
+    this.hub = [m.part(() => { m.drum(0, 0, 11.3, DECK - 1.6, DECK + 1.5, BLACK); m.drum(0, 0, 8.7, DECK, DECK + 1.6, WHITE); m.drum(0, 0, 5.8, DECK, DECK + 1.7, BLACK); }), drum(3.2, BLACK, DECK, DECK + 1.8)]; this.dot = [drum(6, BLACK, DECK - 1.6, DECK + 1.5), drum(4, BLACK, DECK, DECK + 1.6)];
+    this.cars = this.lines.map(l => [m.part(() => carriage(m, l.ink, true)), m.part(() => { carriage(m, l.ink, false); for (const x of [-9.6, 9.6]) m.box(x, 0, 1, 7.4, 1.4, 5, 0, grey(.3)); })]);
+    this.fast = l0.loop ? null : [m.part(() => bullet(m, true)), m.part(() => bullet(m, false))]; this.load(m);
+  }
+  layout() {
+    const old = this.pose && this.VP && [this.pose.x, DECK, this.pose.z], before = old && this.project(...old)[1], lv = this.map.lv, ys = lv.stations.map(s => s.y), pitch = .54, fov = .12, ct = Math.cos(pitch), st = Math.sin(pitch), F = this.h / 2 / fov, reach = (v, s) => v * F / s / (ct * F + v * st);
+    const y0 = Math.min(...ys, ...lv.lines.map(l => l.badge[1]), ...(lv.namePos ? [lv.namePos[1] - 14] : [])) - 26, y1 = Math.max(...ys) + (lv.stations.some(s => s.side === 'b') ? 46 : 24), top = -this.h / 2 + 10, bottom = this.h / 2 - 8;
+    const sw = Math.min(this.w / (lv.size[0] * 1.05), 2.2), sh = (reach(bottom, 1) - reach(top, 1)) / (y1 - y0), s = innerWidth >= 900 ? Math.min(sw, sh) : clamp(sh, sw * .92, sw), a = y0 - reach(top, s), b = y1 - reach(bottom, s);
+    this.fill = { scale: s, pitch, fov, a, b, step: ct * s }; this.size = Math.max(.94, s * 1.04); this.el.style.height = this.h + 'px'; this.room.style.height = (b > a ? Math.ceil(this.h + (b - a) * ct * s) : this.h) + 'px';
+    if (old && !this.calm) { const keep = this.shift; this.shift = 0; this.aim(); this.paint(); this.shift = keep + before - this.project(...old)[1]; }
+  }
+  still() { const f = this.fill; return { x: this.map.lv.size[0] / 2, z: f.b > f.a ? clamp(f.a + this.stage.scrollTop / f.step, f.a, f.b) : (f.a + f.b) / 2, scale: f.scale, pitch: f.pitch, yaw: 0, fov: f.fov }; }
+  ride() {
+    const [W, H] = this.map.lv.size, s0 = this.fill.scale;
+    if (this.mode === 'express') { const l = this.lines[0], k = clamp((this.front ?? -200) - 16, -10, l.track.len), p = City.at(l, k); return { x: mix(W / 2, p[0], .75), z: p[1] + 6, scale: Math.min(s0 * 1.4, this.w / 230), pitch: .9, yaw: mix(-.2, .2, clamp(k / l.track.len, 0, 1)), fov: .22 }; }
+    const run = this.lines.filter(l => l.busy), ls = run.length ? run : this.lines, ps = ls.map(l => City.at(l, l.head)), xs = ps.map(p => p[0]), ys = ps.map(p => p[1]), c = Math.cos(.98), done = this.lines.reduce((a, l) => a + l.head / l.track.len, 0) / this.lines.length;
+    let x = (Math.min(...xs) + Math.max(...xs)) / 2, z = (Math.min(...ys) + Math.max(...ys)) / 2; const top = ls[0].loop ? 1.12 : 1.8, scale = clamp(Math.min(s0 * 1.8, (this.w - 150) / Math.max(1, Math.max(...xs) - Math.min(...xs)), (this.h - 130) / Math.max(1, (Math.max(...ys) - Math.min(...ys)) * c)), s0 * .95, s0 * top);
+    if (ls[0].loop) { x = mix(W / 2, x, .3); z = mix(H / 2, z, .4); } const m = Math.max(0, W / 2 - this.w / 2 / scale + 24);
+    return { x: clamp(mix(W / 2, x, .7), W / 2 - m, W / 2 + m), z: z + 8, scale, pitch: .98, yaw: mix(-.3, .3, done), fov: FOV };
+  }
+  aim() {
+    const a = this.still(), b = this.cam, e = this.tilt, r = ease(this.rise); if (!b || !e) return this.pose = { ...a, pitch: a.pitch * r, y: DECK * r };
+    return this.pose = { x: mix(a.x, b.x, e), z: mix(a.z, b.z, e), scale: a.scale * (b.scale / a.scale) ** e, pitch: mix(a.pitch, b.pitch, e), yaw: b.yaw * e, fov: mix(a.fov, b.fov, e), y: DECK };
   }
 
-  setup() {
-    const gl = this.gl, make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }, p = this.prog = gl.createProgram();
-    gl.attachShader(p, make(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, make(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); gl.useProgram(p);
-    this.u = {}; for (const n of ['VP', 'LP', 'M', 'rise', 'head', 'ink', 'far', 'sun', 'eye', 'tone', 'dark']) this.u[n] = gl.getUniformLocation(p, n);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, this.data, gl.STATIC_DRAW); this.data = null;
-    [['p', 3, 0], ['n', 3, 3], ['c', 3, 6], ['a', 2, 9]].forEach(([n, k, o]) => { const i = gl.getAttribLocation(p, n); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, k, gl.FLOAT, false, 44, o * 4); });
-    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, 2048, 2048, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
-    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    this.shadow = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadow); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, t, 0);
-    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('shadow'); this.tex = t;
-    gl.enable(gl.DEPTH_TEST); gl.clearColor(1, 1, 1, 1); gl.uniform3fv(this.u.sun, LIGHT); gl.uniform3fv(this.u.ink, [0, 1, 2, 3].flatMap(i => this.lines[i]?.ink || WHITE)); gl.uniform1i(this.u.dark, 0);
+  step(dt) {
+    let busy = !!this.mode || this.tilt > 0; const to = (v, goal, ms) => { if (v === goal) return v; busy = true; return this.calm ? goal : v < goal ? Math.min(goal, v + dt / ms) : Math.max(goal, v - dt / ms); };
+    this.rise = to(this.rise, 1, 850); for (let k = 0; k < this.segs.length; k++) this.on[k] = to(this.on[k], this.goal[k], 320);
+    this.spur = to(this.spur, this.mode === 'express' ? 1 : 0, 700); const g = this.mode ? 1 : .22 + .5 * this.full; this.grow = to(this.grow, g, 1500);
+    const el = this.map.el.classList, running = el.contains('running'), express = el.contains('express');
+    for (const s of this.st) { const c = s.tag.classList, lit = running ? c.contains('lit') : !c.contains('past'), core = running ? lit : express && s.hub ? c.contains('halt') : s.given && !s.hub, full = c.contains('full');
+      if ((running && lit && s.ring < .02) || (full && !s.full) || (c.contains('key') && !s.pop) || (express && core && s.core < .02)) s.pop = 1; s.full = full; s.ring = to(s.ring, lit ? 1 : 0, 380); s.core = to(s.core, core ? 1 : 0, 300); s.pop = to(s.pop, 0, c.contains('key') ? 900 : 420); }
+    if (this.shift) { this.shift = Math.abs(this.shift) < .4 ? 0 : this.shift * Math.exp(-dt / 150); busy = true; }
+    if (this.mode) { const q = this.ride(), k = this.cam ? 1 - Math.exp(-dt / 480) : 1; this.cam = this.cam || { ...q }; for (const i in q) this.cam[i] += (q[i] - this.cam[i]) * k; }
+    return busy;
   }
-  measure() {
-    const s = this.stage, r = s.getBoundingClientRect(); this.w = s.clientWidth; this.h = this.below ? Math.max(s.clientHeight, this.tray.offsetTop + this.tray.firstElementChild.offsetTop - 9 - s.offsetTop) : s.clientHeight; if (!this.w || !this.h) return;
-    Object.assign(this.el.style, { left: s.offsetLeft + 'px', top: s.offsetTop + 'px', width: this.w + 'px', height: this.h + 'px' });
-    this.canvas.width = Math.round(this.w * this.ratio); this.canvas.height = Math.round(this.h * this.ratio);
-    this.flat = { scale: this.map.el.getScreenCTM().a, at: this.map.point(r.left + this.w / 2, r.top + this.h / 2) };
+  paint() { if (!this.fill) return; this.shoot({ ...this.aim(), shift: this.shift }); this.label(); }
+  draw() {
+    const rise = ease(this.rise), at = { rise, grow: this.grow * rise }; this.put(this.world, move(), at); this.put(this.town, move(), at); if (this.spur) this.put(this.out, move(), { rise: this.spur });
+    for (const s of this.st) { const k = 1 + .24 * Math.sin(Math.PI * s.pop), M = move(s.x, 0, s.y, k, 1, k), [ring, core] = s.hub ? this.hub : this.dot, g = .58 * (1 - s.ring), c = 1 - (1 - g) * s.core; this.put(ring, M, { fade: g, rise }); this.put(core, M, { fade: c, rise }); }
+    const k = clamp(this.tilt * 2 - 1, 0, 1); if (!k) return;
+    if (this.mode === 'metro') this.lines.forEach((l, i) => [20.4, 0, -20.4].forEach((o, j) => this.car(this.cars[i][j === 1 ? 1 : 0], City.at(l, l.head + o + 6), City.at(l, l.head + o - 6), DECK + 1.5, k, j === 2 ? -1 : 1)));
+    else if (this.front != null) [-14, -40, -65.6, -91.6].forEach((o, j) => this.car(this.fast[j % 3 ? 1 : 0], City.at(this.lines[0], this.front + o + 8), City.at(this.lines[0], this.front + o - 8), DECK + 1.5, 1, j === 3 ? -1 : 1));
   }
-  goal() {
-    const run = this.lines.filter(l => l.busy), ls = run.length ? run : this.lines, ps = ls.map(l => Scene.at(l, l.head)), xs = ps.map(p => p[0]), ys = ps.map(p => p[1]), [W, H] = this.map.lv.size, s0 = this.flat.scale;
-    let x = (Math.min(...xs) + Math.max(...xs)) / 2, y = (Math.min(...ys) + Math.max(...ys)) / 2; const c = Math.cos(PITCH);
-    const scale = clamp(Math.min(s0 * 1.8, (this.w - 150) / Math.max(1, Math.max(...xs) - Math.min(...xs)), (this.h - 130) / Math.max(1, (Math.max(...ys) - Math.min(...ys)) * c)), s0 * .95, s0 * 1.8);
-    if (ls[0].loop) { x = mix(W / 2, x, .6); y = mix(H / 2, y, .6); } const m = Math.max(0, W / 2 - this.w / 2 / scale + 24);
-    return { x: clamp(mix(W / 2, x, .7), W / 2 - m, W / 2 + m), y: y + 8, scale };
-  }
-
-  frame(now) {
-    if (this.closed) return; requestAnimationFrame(t => this.frame(t));
-    const dt = Math.max(0, now - this.last); this.last = now; if (!this.w || !this.h) return;
-    if (dt > 45 && dt < 250 && ++this.slow > 20) { if (this.ratio > 1) { this.ratio = 1; this.slow = 0; this.measure(); } else if (this.slow > 60) return this.close(); }
-    const g = this.goal(), k = this.cam ? 1 - Math.exp(-Math.min(dt, 100) / 520) : 1; this.cam = this.cam || { ...g }; for (const i in g) this.cam[i] += (g[i] - this.cam[i]) * k;
-    this.st.forEach(s => { s.lit = Math.min(1, s.lit + (s.on ? dt / 420 : 0)); });
-    this.render();
+  label() {
+    const e = this.tilt, y = (DECK + 1.6) * ease(this.rise), { scale } = this.pose, rows = [], put = (tag, px, py, size, x, z) => tag.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${size.toFixed(3)}) translate(${-x} ${-z})`);
+    this.st.forEach((s, i) => {
+      const [px, py, near] = this.project(s.x, y, s.y), k = mix(1, near, e), size = this.size * clamp(k * (1 + .04 * e), .8, 1.12), ox = s.side === 'l' ? s.dx - 16 : s.side === 'r' ? 16 + s.dx : s.dx, oy = s.cy - s.y, ty = py + oy * scale * near * mix(.9, .8, e), n = (this.map.words?.[i] || '').length * FS * size, back = s.side === 'l' ? n : s.side === 'r' ? 0 : n / 2;
+      const spot = px + ox * scale * near; let tx = spot; if (e && n && px > 0 && px < this.w) tx = mix(tx, clamp(tx, back + 6, this.w - n + back - 6), e); /* 站在画面里，站名就不出画 */
+      put(s.tag, tx, ty, size, s.x + ox, s.cy); this.map.st[i].at = [px, py, tx + (s.side === 'l' ? -26 : s.side === 'r' ? 26 : 0) * size, ty]; if (n) rows.push({ s, lost: Math.abs(tx - spot) > 14 && !s.hub && !s.tag.classList.contains('lit'), tag: s.tag, x: tx - back, y: ty, W: n, H: 18 * size });
+    });
+    this.sort(rows, e > .3); for (const b of this.badges) { const [px, py] = this.project(b.x, y, b.y); put(b.tag, px, py, this.size, b.x, b.y); b.tag.setAttribute('opacity', clamp(1 - e * 2, 0, 1)); }
   }
 
-  render() {
-    const gl = this.gl, u = this.u, e = this.tilt, F = this.flat, C = this.cam, x = mix(F.at[0], C.x, e), z = mix(F.at[1], C.y, e), scale = F.scale * Math.pow(C.scale / F.scale, e);
-    const far = this.h / (2 * scale * FOV), th = PITCH * e, done = this.lines.reduce((a, l) => a + l.head / l.track.len, 0) / this.lines.length, ps = e * mix(-.3, .3, done);
-    const ct = Math.cos(th), st = Math.sin(th), cp = Math.cos(ps), sp = Math.sin(ps), back = [st * sp, ct, st * cp], focus = [x, DECK * e, z], eye = focus.map((v, i) => v + back[i] * far);
-    const near = far * .3, end = far * 3, P = new Float32Array([this.h / this.w / FOV, 0, 0, 0, 0, 1 / FOV, 0, 0, 0, 0, -(end + near) / (end - near), -1, 0, 0, -2 * end * near / (end - near), 0]);
-    const VP = this.VP = mul(P, basis([cp, 0, -sp], [-ct * sp, st, -ct * cp], back, eye));
-    const R = Math.ceil(clamp(Math.max(this.w / 2, this.h / 2 / Math.cos(PITCH)) / scale * 1.25, 120, 520) / 40) * 40, lr = (v => v.map(a => a / Math.hypot(...v)))(cross([0, 0, -1], LIGHT)), lu = cross(LIGHT, lr), cell = R / 1024, snap = v => Math.round(v / cell) * cell;
-    const V = basis(lr, lu, LIGHT, [0, 0, 0]), a = snap(dot(lr, focus)), b = snap(dot(lu, focus)), c = dot(LIGHT, focus), LP = mul(new Float32Array([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -1 / 900, 0, -a / R, -b / R, c / 900, 1]), V);
-    gl.uniform1f(u.rise, e); gl.uniform1fv(u.head, [0, 1, 2, 3].map(i => this.lines[i]?.head || 0)); gl.uniform1f(u.far, far); gl.uniform3fv(u.eye, eye); gl.uniformMatrix4fv(u.LP, false, LP);
-    gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadow); gl.viewport(0, 0, 2048, 2048); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); this.draw(LP);
-    gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.viewport(0, 0, this.canvas.width, this.canvas.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); this.draw(VP);
-    this.label(scale, far);
-  }
-
-  draw(VP) {
-    const gl = this.gl, u = this.u, e = this.tilt, put = ([a, n], M, lift = 0, gain = 1) => { gl.uniformMatrix4fv(u.M, false, M); gl.uniform2f(u.tone, lift, gain); gl.drawArrays(gl.TRIANGLES, a, n); };
-    gl.uniformMatrix4fv(u.VP, false, VP); put(this.world, new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));
-    for (const s of this.st) {
-      const k = 1 + .22 * Math.sin(Math.PI * s.lit) * e, M = new Float32Array([k, 0, 0, 0, 0, 1, 0, 0, 0, 0, k, 0, s.x, 0, s.y, 1]), [ring, core] = this.parts[s.hub ? 'hub' : 'dot'], g = .58 * (1 - s.lit), c = s.given && !s.hub ? g + .07 : 1 - .93 * s.lit;
-      put(ring, M, g, 1 - g); put(core, M, c, 0);
-    }
-    const k = clamp(e * 2 - 1, 0, 1); if (k) this.lines.forEach((l, i) => [20.4, 0, -20.4].forEach((o, j) => {
-      const a = Scene.at(l, l.head + o + 6), b = Scene.at(l, l.head + o - 6), d = dist(a, b), f = (j === 2 ? -k : k) / d, dx = (a[0] - b[0]) * f, dz = (a[1] - b[1]) * f;
-      put(this.parts.cars[i][j === 1 ? 1 : 0], new Float32Array([dx, 0, dz, 0, 0, k, 0, 0, -dz, 0, dx, 0, (a[0] + b[0]) / 2, DECK + 1.5, (a[1] + b[1]) / 2, 1]));
-    }));
-  }
-  label(scale, far) {
-    const m = this.VP, e = this.tilt, rows = this.st.map(s => {
-      const y = (DECK + 1.6) * e, w = m[3] * s.x + m[7] * y + m[11] * s.y + m[15], px = ((m[0] * s.x + m[4] * y + m[8] * s.y + m[12]) / w * .5 + .5) * this.w, py = (.5 - (m[1] * s.x + m[5] * y + m[9] * s.y + m[13]) / w * .5) * this.h;
-      const k = mix(1, far / w, e), size = this.flat.scale * clamp(k * (1 + .06 * e), .8, 1.1), ox = s.side === 'l' ? s.dx - 16 : s.side === 'r' ? 16 + s.dx : s.dx, tx = px + ox * scale * k, ty = py + (s.cy - s.y) * scale * k * mix(1, .8, e), W = s.a.length * FS * size;
-      s.tag.setAttribute('transform', `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${size.toFixed(3)}) translate(${-(s.x + ox)} ${-s.cy})`);
-      return { s, x: s.side === 'l' ? tx - W : s.side === 'r' ? tx : tx - W / 2, y: ty, W, H: 18 * size };
-    }).sort((a, b) => b.y - a.y), kept = [];
-    for (const r of rows) { const hide = e > .3 && kept.some(q => r.x < q.x + q.W && q.x < r.x + r.W && Math.abs(r.y - q.y) < (r.H + q.H) / 2 + (r.s.off ? 2 : 0)); if (hide !== !!r.s.off) { r.s.off = hide; r.s.tag.classList.toggle('off', hide); } if (!hide) kept.push(r); }
-  }
-
-  move(i, p) { const l = this.lines[i]; l.head = clamp(p - l.from, 0, l.track.len); }
-  light(i) { this.st[i].on = true; this.st[i].tag.classList.add('lit'); }
+  set(k, v) { this.goal[k] = v; this.wake(); }
+  move(i, p) { const l = this.lines[i]; l.head = clamp(p - l.from, 0, l.track.len); this.segs.forEach((s, k) => { if (s.line === i) this.on[k] = this.goal[k] = clamp((l.head - s.from) / (s.to - s.from), 0, 1); }); }
   stop(i) { this.lines[i].busy = false; }
-  async enter(run) { this.el.classList.add('show'); await run.wait(260); await run.tween(1500, k => { this.tilt = k; }, easeInOut); }
-  async leave(run) { if (!this.closed && !run.skipped) { await run.wait(500); this.measure(); await run.tween(1200, k => { this.tilt = 1 - k; }, easeInOut); this.el.classList.remove('show'); await run.wait(260); } this.close(); }
-  close() { if (this.closed) return; this.closed = true; this.tray?.classList.remove('low'); this.watch?.disconnect(); this.el.remove(); this.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+  center(i) { const f = this.fill; if (f && f.b > f.a) this.stage.scrollTop = (this.map.lv.stations[i].y - f.a) * f.step; }
+  async enter(run, mode) { this.mode = mode; this.lines.forEach(l => { l.head = 0; l.busy = true; }); this.front = null; const a = this.still(); this.cam = { ...a, ...this.ride(), x: a.x, z: a.z, scale: a.scale * 1.1, yaw: -.1 }; await run.tween(1300, k => { this.tilt = k; this.wake(); }, easeInOut); }
+  async leave(run) { await run.wait(400); if (this.closed) return; await run.tween(1100, k => { this.tilt = 1 - k; this.wake(); }, easeInOut); this.mode = null; this.front = null; this.wake(); }
+}
+class Gate extends View {
+  constructor(host, pic, foot, stops, now, ended) {
+    super(host); this.pic = pic; this.foot = foot; this.stops = stops; this.calm = calm(); this.rise = this.calm ? 1 : 0; this.run = this.calm ? 1 : 0; this.last0 = stops.at(-1).y;
+    const m = new Mesh(), end = this.last0 + (ended ? 18 : 46), l = this.line = City.bend({ loop: false, track: new Track([[30, -900], [30, 146], [62, 178], [62, end]]) }), wide = innerWidth >= 700 ? 820 : 250;
+    this.world = m.part(() => {
+      m.ground(); m.deck(l.track.pts, DECK, BLACK, 0, true); for (let s = 500; s < l.track.len; s += 24) { const p = l.track.at(s), q = l.track.at(s + .5); m.box(p[0], p[1], 0, DECK - 2.6, 2.4, 5, Math.atan2(q[1] - p[1], q[0] - p[0]), grey(.8), -2); }
+      m.text('换乘', 84, (u, v, w) => [54 + u, w, 100 + v], 17, BLACK, CLAY, -2); for (const s of stops) m.drum(62, s.y, 8, 0, DECK - 1, grey(.8), -2);
+    });
+    this.town = m.part(() => m.town([180 - wide, 180 + wide, -620, end + 240], 11, (x, z, w, d) => x + w > -6 && x - w < 372 && z + d > 6 ? -1 : z + d > 6 ? Math.max(-6 - x - w, x - w - 372) : Math.abs(x - 30) - w - 9 < 0 ? -1 : Math.min(Math.abs(x - 30) - w, (6 - z - d) * .8), 52, 92));
+    this.hub = m.part(() => { m.drum(0, 0, 12.5, DECK - 1.6, DECK + 1.5, BLACK); m.drum(0, 0, 9.4, DECK, DECK + 1.6, WHITE); }); this.pip = m.part(() => m.drum(0, 0, 5, DECK, DECK + 1.7, BLACK)); this.train = m.part(() => carriage(m, CLAY, true));
+    this.halt = l.track.near([62, stops[Math.max(0, now < 0 ? stops.length - 1 : now)].y]); this.on[0] = 1; this.load(m);
+    this.box = pic.getAttribute('viewBox'); pic.removeAttribute('viewBox'); host.classList.add('deep'); this.el.append(pic); host.prepend(this.el);
+    this.onfail = () => { pic.setAttribute('viewBox', this.box); host.classList.remove('deep'); pic.querySelectorAll('[transform]').forEach(e => e.removeAttribute('transform')); foot.style.left = foot.style.maxWidth = ''; host.prepend(pic); }; this.start();
+  }
+  layout() {
+    const pitch = .66, fov = .17, ct = Math.cos(pitch), st = Math.sin(pitch), F = this.h / 2 / fov, reach = (v, s) => v * F / s / (ct * F + v * st), side = this.side = this.h < 480 && this.w > this.h * 1.3, low = side ? this.h - 8 : this.h - this.foot.offsetHeight, top = (side ? 14 : 44) - this.h / 2, bottom = low - this.h / 2, z0 = side ? 8 : 14, z1 = this.last0 + 36;
+    const s = Math.min(this.w / 372, (reach(bottom, 1) - reach(top, 1)) / (z1 - z0)); this.pose = { x: 180, z: (z0 - reach(top, s) + z1 - reach(bottom, s)) / 2, scale: s, pitch, fov, y: 0 }; this.foot.style.left = (side || s < 1.05 ? 0 : this.w / 2 - 180 * s) + 'px'; this.foot.style.maxWidth = side ? Math.floor(this.w / 2 - 172 * s) + 'px' : ''; /* 手机横屏：按钮放左边一栏 */
+  }
+  step(dt) { let busy = false; if (this.rise < 1) { this.rise = Math.min(1, this.rise + dt / 900); busy = true; } else if (this.run < 1) { this.run = Math.min(1, this.run + dt / 1700); busy = true; } return busy; }
+  paint() { if (!this.pose) return; const r = ease(this.rise); this.shoot({ ...this.pose, pitch: this.pose.pitch * r, y: DECK * .5 * r }); this.label(r); }
+  draw() {
+    const rise = ease(this.rise), at = { rise, grow: rise }; this.put(this.world, move(), at); this.put(this.town, move(), at);
+    for (const s of this.stops) { const g = s.ok ? 0 : .6; this.put(this.hub, move(62, 0, s.y), { rise, fade: g }); if (s.done) this.put(this.pip, move(62, 0, s.y), { rise }); }
+    if (this.rise === 1) { const p = mix(this.halt - 620, this.halt, 1 - (1 - this.run) ** 3); this.car(this.train, City.at(this.line, p + 6), City.at(this.line, p - 6), DECK + 1.5); }
+  }
+  label(r) {
+    const k = Math.max(this.side ? .78 : .92, this.pose.scale), at = (e, x, y, z, u, v) => { const [px, py] = this.project(x, y, z); e.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${k.toFixed(3)}) translate(${-u} ${-v})`); };
+    for (const s of this.stops) at(s.tag, 62, DECK * r, s.y, 62, s.y); at(this.stops.sub, 58, 0, 124, 62, 124);
+  }
+}
+class Between extends View {
+  constructor(host, names) {
+    super(host); this.names = names; this.calm = calm(); this.rise = this.calm ? 1 : 0; this.gap = 170; this.k = 0; const m = new Mesh(), n = names.length, end = -this.gap * (n - 1), wide = innerWidth >= 700 ? 620 : 300, rnd = dice(n * 31), clear = z => Math.min(...names.map((_, i) => Math.max(0, Math.abs(z + this.gap * i) - (i === n - 1 ? 420 : 0))));
+    this.world = m.part(() => {
+      m.ground(9e3); m.deck([[0, 420], [0, end - 1500]], DECK, grey(.8), -2); for (let z = 420; z > end - 1500; z -= 30) m.box(0, z, 0, DECK - 2.6, 5, 2.4, 0, grey(.8), -2);
+      names.forEach((_, i) => { const z = -this.gap * i, last = i === n - 1, L = last ? 128 : 74, W = last ? 13 : 9; for (const o of [-1, 1]) { const x = o * (6 + W / 2); m.box(x, z, DECK - 1.6, DECK + 1.8, W, L, 0, grey(.93), -2); for (const d of last ? [-54, -27, 0, 27, 54] : [-28, 0, 28]) { m.box(x, z + d, 0, DECK - 1.6, 2.4, 2.4, 0, grey(.8), -2); if (o < 0) m.box(x - 1, z + d, DECK + 1.8, DECK + 14, 1, 1, 0, grey(.45), -2); } if (o < 0) m.box(x, z, DECK + 14, DECK + 15.2, W + 3, L - 6, 0, last ? CLAY : [.9, .72, .6], -2); } });
+    });
+    this.town = m.part(() => m.town([-wide, wide, end - 1300, 260], 5 + n, (x, z, w) => { const c = clear(z), a = Math.abs(x) - w - 28; return a < 0 || (x > 0 && x < 120 && c < 34 && (z > end + 420 || Math.abs(z - end) < 60)) || rnd() < clamp((c - 34) / 50, 0, .86) ? -1 : a * .5; }, 62, 86));
+    this.cars = [m.part(() => bullet(m, true)), m.part(() => bullet(m, false))]; this.load(m); this.tags = svg('svg', { class: 'names' }, this.el);
+    this.stops = names.map((t, i) => { const tag = svg('text', { class: i === n - 1 ? 'end' : '' }, this.tags); tag.textContent = t; return { tag, z: -this.gap * i, n: t.length, last: i === n - 1 }; }); host.prepend(this.el); host.classList.add('deep'); this.onfail = () => host.classList.remove('deep'); this.start();
+  }
+  go(k) { this.k = k; this.wake(200); }
+  layout() { this.scale = clamp(Math.min(this.w / 205, this.h / 330), 1.1, 3); }
+  step(dt) { if (this.rise >= 1) return false; this.rise = Math.min(1, this.rise + dt / 600); return true; }
+  get front() { return mix(-34, -this.gap * (this.names.length - 1) - 44, this.k); }
+  paint() {
+    if (!this.scale) return; const e = ease(clamp((this.k - .86) / .14, 0, 1)), r = ease(this.rise); this.shoot({ x: mix(6, 14, e), y: DECK, z: this.front + mix(-34, 34, e), scale: this.scale, pitch: mix(.5, mix(1.13, 1.02, e), r), yaw: mix(.5, .34, e) * r, haze: [1.2, 2.1] });
+    const rows = this.stops.map(s => { const [px, py, near] = this.project(20, DECK + 2, s.z), size = clamp(near, .5, 1.3) * (s.last ? 1.35 : 1) * clamp(this.scale / 1.75, 1, 1.4); s.tag.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${size.toFixed(3)})`); s.tag.classList.toggle('past', s.z > this.front + 60); return { s, tag: s.tag, x: px, y: py, W: s.n * 22 * size, H: 24 * size }; }); this.sort(rows);
+  }
+  draw() { const rise = ease(this.rise), at = { rise, grow: rise }; this.put(this.world, move(), at); this.put(this.town, move(), at); [13, 39, 64.6, 90.2, 115.8, 141.8].forEach((o, j) => this.car(this.cars[j % 5 ? 1 : 0], [0, this.front + o - 8], [0, this.front + o + 8], DECK + 1.5, 1, j === 5 ? -1 : 1)); }
 }
 async function finale() {
   const F = GAME.finale, run = new Run(calm()); let gone = false, finished = false;
@@ -586,6 +762,7 @@ async function finale() {
   const ends = h('div', { className: 'ends' }, h('button', { className: 'solid', onclick: facts }, '桥的来历'), h('button', { className: 'plain', onclick: home }, '回首页'));
   const box = h('div', { className: 'finale' }, skip, ends);
   show('', box);
+  const deep = View.ready() && Arch.open(box, F); if (deep) return arrive(deep, F, run, box, skip, ends);
   let S = scene();
   const again = () => { if (finished) { S = scene(); S.last(); } };
   const watch = new ResizeObserver(again); watch.observe(box);
@@ -596,13 +773,13 @@ async function finale() {
     const cx = W / 2, G = H - 206, D = G - 54, R = Math.min(W / 2 - 14, D - 70), sw = R * .066, cy = D - Math.max(30, Math.min(130, D - R - 90));
     const el = svg('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMax slice', role: 'img', 'aria-label': F.say.join('') });
     box.querySelector('svg')?.remove(); box.prepend(el);
-    const gBand = svg('g', { fill: 'none', 'stroke-width': sw + .4, 'stroke-linejoin': 'round' }, el), gCity = svg('g', {}, el), gSign = svg('g', { opacity: 0 }, el), gWay = svg('g', {}, el), gTrain = svg('g', {}, el), gText = svg('g', { fill: '#fff' }, el);
+    const gBand = svg('g', { fill: 'none', 'stroke-width': sw + .4, 'stroke-linejoin': 'round' }, el), gCity = svg('g', {}, el), gSign = svg('g', { opacity: 0 }, el), gWay = svg('g', {}, el), gTrain = svg('g', {}, el), gText = svg('g', { fill: '#FFFCF6' }, el);
 
     const row = i => i % 2 ? D + 66 : D + 148, nodeX = side => side === 'l' ? cx - R * .27 : cx + R * .27;
     const cities = F.cities.map(([name, side], i) => {
       const g = svg('g', { opacity: 0 }, gCity), x = nodeX(side), y = row(i);
-      svg('circle', { cx: x, cy: y, r: sw * 1.25, fill: '#fff', stroke: '#111', 'stroke-width': 3 }, g); svg('circle', { cx: x, cy: y, r: sw * .5, fill: '#111' }, g);
-      svg('text', { x, y: y + sw * 1.25 + 20, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 600, fill: '#111' }, g).textContent = name; return g;
+      svg('circle', { cx: x, cy: y, r: sw * 1.25, fill: '#FFFCF6', stroke: '#33261D', 'stroke-width': 3 }, g); svg('circle', { cx: x, cy: y, r: sw * .5, fill: '#33261D' }, g);
+      svg('text', { x, y: y + sw * 1.25 + 20, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 600, fill: '#33261D' }, g).textContent = name; return g;
     });
     const bands = F.bands.map(([lv, id, c], i) => {
       const r = R - sw / 2 - i * sw, left = F.cities[c][1] === 'l', d = left ? 1 : -1, x0 = cx - d * r, x1 = cx + d * r, k = 18;
@@ -613,21 +790,21 @@ async function finale() {
     });
     const band = (i, a, b) => { const t = bands[i].track; b > a ? bands[i].p.setAttribute('d', toD(t.cut(a, b))) : bands[i].p.removeAttribute('d'); };
 
-    const ground = svg('rect', { x: -2, width: W + 4, y: H, height: 0, fill: '#111' }, gWay), deck = svg('rect', { x: -2, y: D, width: 0, height: 9, fill: '#111' }, gWay), gap = tall ? 46 : 60, piers = [];
-    for (let x = cx - Math.ceil(cx / gap) * gap; x < W + gap; x += gap) piers.push([x, svg('rect', { x: x - 4, y: G, width: 8, height: 0, fill: '#111' }, gWay)]);
+    const ground = svg('rect', { x: -2, width: W + 4, y: H, height: 0, fill: '#33261D' }, gWay), deck = svg('rect', { x: -2, y: D, width: 0, height: 9, fill: '#33261D' }, gWay), gap = tall ? 46 : 60, piers = [];
+    for (let x = cx - Math.ceil(cx / gap) * gap; x < W + gap; x += gap) piers.push([x, svg('rect', { x: x - 4, y: G, width: 8, height: 0, fill: '#33261D' }, gWay)]);
     const way = (g, k) => { ground.setAttribute('y', H - (H - G) * g); ground.setAttribute('height', (H - G) * g + 1); deck.setAttribute('width', (W + 4) * k);
       for (const [x, p] of piers) { const q = Math.max(0, Math.min(1, (k * (W + 60) - x) / 60)); p.setAttribute('y', G - (G - D) * q); p.setAttribute('height', (G - D) * q); } };
 
-    const sy = D - 92; [-46, 46].forEach(x => svg('rect', { x: cx + x - 1.5, y: sy, width: 3, height: 92, fill: '#111' }, gSign));
-    svg('rect', { x: cx - 62, y: sy, width: 124, height: 44, fill: '#fff', stroke: '#111', 'stroke-width': 2 }, gSign);
-    svg('text', { x: cx, y: sy + 21, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#111' }, gSign).textContent = F.sign[0];
-    svg('text', { x: cx, y: sy + 35.5, 'text-anchor': 'middle', 'font-size': 10, fill: '#111' }, gSign).textContent = F.sign[1];
+    const sy = D - 92; [-46, 46].forEach(x => svg('rect', { x: cx + x - 1.5, y: sy, width: 3, height: 92, fill: '#33261D' }, gSign));
+    svg('rect', { x: cx - 62, y: sy, width: 124, height: 44, fill: '#FFFCF6', stroke: '#33261D', 'stroke-width': 2 }, gSign);
+    svg('text', { x: cx, y: sy + 21, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#33261D' }, gSign).textContent = F.sign[0];
+    svg('text', { x: cx, y: sy + 35.5, 'text-anchor': 'middle', 'font-size': 10, fill: '#33261D' }, gSign).textContent = F.sign[1];
 
     const L = Math.max(520, W + 200), stop = tall ? W - 18 : Math.min(W - 40, cx + R + 70), T = 28;
-    svg('path', { d: `M${-L} -2V${-T}H-52C-26 ${-T} -8 -15 -1 -6L0 -2Z`, fill: '#fff', stroke: '#111', 'stroke-width': 2 }, gTrain);
-    svg('path', { d: 'M-46 -23.5C-36 -23.5 -28 -20 -21 -15.5H-46Z', fill: '#111' }, gTrain);
-    for (let x = -62; x > -L; x -= 112) { for (let i = 0; i < 6; i++) svg('rect', { x: x - 13 - i * 15, y: -22.5, width: 10, height: 7, fill: '#111' }, gTrain); svg('path', { d: `M${x - 100} ${-T}V-2`, stroke: '#111', 'stroke-width': 1.6 }, gTrain); }
-    svg('path', { d: `M${-L} -8.5H-9`, stroke: '#111', 'stroke-width': 1.4 }, gTrain);
+    svg('path', { d: `M${-L} -2V${-T}H-52C-26 ${-T} -8 -15 -1 -6L0 -2Z`, fill: '#FFFCF6', stroke: '#33261D', 'stroke-width': 2 }, gTrain);
+    svg('path', { d: 'M-46 -23.5C-36 -23.5 -28 -20 -21 -15.5H-46Z', fill: '#33261D' }, gTrain);
+    for (let x = -62; x > -L; x -= 112) { for (let i = 0; i < 6; i++) svg('rect', { x: x - 13 - i * 15, y: -22.5, width: 10, height: 7, fill: '#33261D' }, gTrain); svg('path', { d: `M${x - 100} ${-T}V-2`, stroke: '#33261D', 'stroke-width': 1.6 }, gTrain); }
+    svg('path', { d: `M${-L} -8.5H-9`, stroke: '#33261D', 'stroke-width': 1.4 }, gTrain);
     const train = k => gTrain.setAttribute('transform', `translate(${-10 + (stop + 10) * k} ${D})`); train(-.05);
 
     const tx = tall ? 22 : Math.max(22, cx - R), say = [svg('text', { x: tx, y: G + 50, 'font-size': 20, opacity: 0 }, gText), svg('text', { x: tx, y: G + 95, 'font-size': 28, 'font-weight': 700, opacity: 0 }, gText)];
@@ -661,11 +838,62 @@ async function finale() {
   finished = true; again(); skip.remove(); ends.classList.add('show');
 }
 const easeSoft = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+class Arch extends View {
+  constructor(host, F) {
+    super(host); this.F = F; this.cut = true; this.towns = [0, 0, 0, 0]; this.cam = this.turn = this.retract = this.way = this.sign = this.train = this.under = 0; const tall = host.clientHeight / host.clientWidth > 1.45, R = 150, sw = 10, cy = this.cy = tall ? 118 : 46, bend = 16, m = new Mesh(), rows = [176, 88], nodeX = side => side === 'l' ? -46 : 46;
+    this.town = m.part(() => { m.ground(9e3); m.town([-760, 760, -900, -70], 23, (x, z) => (-60 - z) * .6, 66, 104, COCOA); });
+    this.spots = F.cities.map(([name, side], c) => m.part(() => {
+      const x = nodeX(side), z = rows[c % 2]; m.drum(x, z, 13, 0, 9.4, BLACK, -2); m.drum(x, z, 9.6, 9, 9.6, WHITE, -2); m.drum(x, z, 5, 9, 9.9, BLACK, -2);
+      const half = Mesh.wide(name, 21) / 2; m.text(name, 21, (u, v, w) => [x - half + u, w, z + 34 + v], 4, BLACK, [.8, .62, .47], -2);
+    }));
+    this.bands = m.part(() => { this.foot = F.bands.map(([lv, id, c], i) => {
+      const r = R - sw / 2 - i * sw, left = F.cities[c][1] === 'l', d = left ? 1 : -1, xf = -d * r, mates = F.bands.map((b, j) => b[2] === c ? j : -1).filter(j => j >= 0), z0 = rows[c % 2] + (mates.length < 2 ? 0 : i === mates[0] ? sw * .55 : -sw * .55), lift = .4 + i * .35, f = [], up = [0, 1, 0], front = [0, 0, 1];
+      const flat = City.bend({ loop: false, track: new Track([[nodeX(left ? 'l' : 'r'), z0], [xf, z0], [xf, bend]]) }).track; for (const [x, z] of flat.pts) f.push({ p: [x, lift, z], n: up });
+      for (let a = 1; a <= 8; a++) { const t = a * Math.PI / 16; f.push({ p: [xf, lift + bend - bend * Math.cos(t), bend - bend * Math.sin(t)], n: [0, Math.cos(t), Math.sin(t)] }); }
+      const foot = f.length - 1; for (let a = 0; a <= 180; a += 3) { const t = Math.PI - a * Math.PI / 180; f.push({ p: [d * r * Math.cos(t), cy + r * Math.sin(t), 0], n: front }); } f.push({ p: [-xf, 0, 0], n: front });
+      const len = m.tube(f, sw, 8, rgb(levelOf(lv).lines.find(l => l.id === id).color), i); return len[foot] / len.at(-1);
+    }); });
+    this.legs = m.part(() => F.bands.forEach(([lv, id, c], i) => { const x = (F.cities[c][1] === 'l' ? -1 : 1) * (R - sw / 2 - i * sw); m.box(x, 4, 0, bend + 1, sw, 8, 0, rgb(levelOf(lv).lines.find(l => l.id === id).color)); }));
+    this.bridge = m.part(() => { m.deck([[-1500, 36], [1500, 36]], 34, grey(.42), -2); m.box(0, 36, 26, 31.4, 3000, 8, 0, grey(.42), -2); for (let x = -1500; x <= 1500; x += 50) m.box(x, 36, 0, 27, 5, 9, 0, grey(.42), -2); m.box(0, 23, 32, 36.5, 230, 14, 0, grey(.86), -2); for (let x = -100; x <= 100; x += 50) m.box(x, 23, 0, 32, 3, 5, 0, grey(.6), -2); });
+    this.board = m.part(() => { const [a, b] = F.sign, W = 118, y = 64, wa = Mesh.wide(a, 18) / 2, wb = Mesh.wide(b, 8, 600) / 2; for (const x of [-48, 48]) m.box(x, 20, 0, y + 2, 3, 3, 0, BLACK); m.box(0, 20, y, y + 34, W, 4, 0, BLACK); m.face([[-W / 2 + 1.8, y + 1.8, 22.1], [W / 2 - 1.8, y + 1.8, 22.1], [W / 2 - 1.8, y + 32.2, 22.1], [-W / 2 + 1.8, y + 32.2, 22.1]], [0, 0, 1], WHITE); m.text(a, 18, (u, v, w) => [u - wa, y + 15 - v, 22.1 + w], .8, BLACK, grey(.3)); m.text(b, 8, (u, v, w) => [u - wb, y + 5.5 - v, 22.1 + w], .4, BLACK, grey(.3), -1, 600); });
+    this.cars = [m.part(() => bullet(m, true)), m.part(() => bullet(m, false))]; this.load(m); host.classList.add('deep'); host.prepend(this.el); this.start();
+  }
+  grow(i, k) { this.on[i] = k; this.wake(); }
+  set(o) { Object.assign(this, o); this.wake(); }
+  final() { this.towns = [0, 0, 0, 0]; this.on.fill(1, 0, 7); this.set({ cam: 1, turn: 1, retract: 1, way: 1, sign: 1, train: 1 }); this.paint(); }
+  layout() { this.under = this.panel ? this.panel.offsetHeight : 0; const s = Math.min(this.w / 326, (this.h - this.under - 34) / (this.cy + 172)); this.a = { x: 0, y: 0, z: 92, scale: Math.min(this.w / 335, this.h / 400), pitch: .62, shift: this.h > this.w * 1.45 ? this.h * .13 : 0 }; this.b = { x: 0, y: 0, z: 36, scale: s, pitch: 1.36, shift: this.h / 2 - this.under - Math.min(30, (this.h - this.under) * .08) }; }
+  step() { return false; }
+  paint() { if (!this.a) return; const e = ease(this.cam), o = {}; for (const k in this.a) o[k] = mix(this.a[k], this.b[k], e); o.scale = this.a.scale * (this.b.scale / this.a.scale) ** e; this.shoot({ ...o, yaw: mix(-.34, .2, this.turn), haze: [1.3, 2.4], sun: Arch.sun }); }
+  draw() {
+    const q = this.retract; this.tail.set(this.foot.map(f => f * q)); this.core.gl.uniform1fv(this.core.u.tail, this.tail); const up = ease(clamp(Math.max(...this.towns, this.cam) * 1.2, 0, 1));
+    this.put(this.town, move(), { grow: up }); this.put(this.bands, move()); this.spots.forEach((p, i) => { const k = this.towns[i]; if (k) this.put(p, move(), { rise: ease(k) }); }); if (q) this.put(this.legs, move());
+    if (this.way) this.put(this.bridge, move(), { rise: ease(this.way) }); if (this.sign) this.put(this.board, move(0, -100 * (1 - ease(this.sign)), 0));
+    if (this.train) { const nose = mix(-900, Math.min(124, this.w / 2 / this.b.scale - 30), this.train); for (let j = 0; j < 14; j++) { const x = nose - 14 - j * 25.8; this.car(this.cars[j ? 1 : 0], [x + 8, 36], [x - 8, 36], 35.6); } }
+  }
+}
+Arch.sun = unit([-.5, .8, .74]);
+
+async function arrive(S, F, run, box, skip, ends) {
+  let gone = false; const say = F.say.map(t => h('p', {}, t)), panel = S.panel = h('div', { className: 'panel' }, h('div', { role: 'status' }, ...say), ends), slide = k => { panel.style.transform = `translateY(${102 * (1 - k)}%)`; }; slide(0); box.append(panel); S.measure();
+  const tw = (ms, f, by = ease) => run.calm ? (f(1), run.wait(Math.min(ms, 420))) : run.tween(ms, k => { if (!gone) f(by(k)); }), play = (n, i) => { if (!run.skipped && !gone) Sound.play(n, i); };
+  leave = () => { gone = true; run.skip(); }; S.onfail = () => { if (!gone) finale(); };
+  await run.wait(500); for (let i = 0; i < 4; i++) { play('stop'); await tw(480, k => { S.towns[i] = k; S.wake(); }, k => k); } await run.wait(300); if (gone) return;
+  if (run.calm) S.set({ turn: 1 }); else run.tween(15000, k => S.set({ turn: k }), ease);
+  if (run.calm) { S.set({ cam: 1 }); for (let i = 0; i < 7; i++) { S.grow(i, 1); play('note', i); await run.wait(260); } }
+  else { const each = 4200, lag = 240, all = each + lag * 6, rung = new Set(); await run.tween(all, k => { if (gone) return; S.set({ cam: clamp(k * 1.25 - .12, 0, 1) }); for (let i = 0; i < 7; i++) { const q = clamp((k * all - i * lag) / each, 0, 1); S.grow(i, ease(q)); if (q === 1 && !rung.has(i)) { rung.add(i); play('note', i); } } }); }
+  await run.wait(600); if (gone) return;
+  await tw(1200, k => { S.towns.fill(1 - k); S.set({ retract: k }); }); await tw(1500, k => { S.set({ way: k }); slide(k); }); await tw(700, k => S.set({ sign: k })); await run.wait(250); if (gone) return;
+  play('long'); await tw(3800, k => S.set({ train: k }), k => 1 - (1 - k) ** 3.2); play('halt'); await run.wait(500); if (gone) return;
+  say[0].classList.add('on'); await run.wait(2000); if (gone) return; play('done'); say[1].classList.add('on'); await run.wait(1500); if (gone) return;
+  S.final(); slide(1); skip.remove(); ends.classList.add('show');
+}
 function facts() {
   const F = GAME.finale, src = b => h('p', { className: 'src' }, '来源', ...b.sources.map(([n, u]) => h('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, n)));
   const items = [...LEVELS.filter(l => l.bridge).map(l => ({ name: l.password, ...l.bridge })), F.bridge, F.colors];
+  const pic = h('div', { className: 'hero' });
   show('', h('header', { className: 'bar' }, h('button', { className: 'home', onclick: home, 'aria-label': '回首页' }, '‹ 换乘')),
-    h('main', { className: 'page' }, h('div', {}, h('h1', {}, '桥的来历'), ...items.map(b => h('section', {}, h('h2', {}, b.name), h('p', {}, b.text), src(b))))));
+    h('main', { className: 'page' }, pic, h('div', {}, h('h1', {}, '桥的来历'), ...items.map(b => h('section', {}, h('h2', {}, b.name), h('p', {}, b.text), src(b))))));
+  const S = View.ready() && Arch.open(pic, F); if (S) { S.final(); S.onfail = () => pic.remove(); } else pic.remove();
 }
 const GAME = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(DATA), (c, i) => c.charCodeAt(0) ^ (29 + i % 97)))), LEVELS = GAME.levels;
 const app = document.getElementById('app');
@@ -682,7 +910,7 @@ const fit = () => { const v = window.visualViewport; app.style.setProperty('--ap
 (window.visualViewport || window).addEventListener('resize', fit); fit();
 
 let leave = () => {}; // 离开当前画面时要做的清理
-const show = (cls, ...kids) => { leave(); leave = () => {}; app.className = cls; app.replaceChildren(...kids); };
+const show = (cls, ...kids) => { leave(); leave = () => {}; View.now?.close(); document.documentElement.classList.toggle('calm', calm()); app.className = cls; app.replaceChildren(...kids); };
 const levelOf = id => LEVELS.find(l => l.id === id);
 const fresh = lv => ({ stage: 'fill', place: lv.stations.map(s => s.given ? s.a : null), hint: 0, hint2: 0 });
 const stateOf = lv => { const s = save.levels[lv.id]; return s && s.place && s.place.length === lv.stations.length ? s : (save.levels[lv.id] = fresh(lv)); };
@@ -691,25 +919,26 @@ function home() {
   const done = id => !!save.cleared[id], open = i => i === 0 || done(LEVELS[i - 1].id);
   const now = LEVELS.findIndex((l, i) => open(i) && !done(l.id)), begun = Object.keys(save.levels).length > 0;
   const half = l => { const s = save.levels[l.id]; return !!s && s.stage !== 'done' && (s.stage !== 'fill' || s.place.some((w, i) => w && !l.stations[i].given)); };
-  const list = save.finale ? [...LEVELS, { title: GAME.finale.home, end: true }] : LEVELS, top = 214, gap = save.finale ? 45 : 50, H = top + gap * (list.length - 1) + 40;
+  const list = save.finale ? [...LEVELS, { title: GAME.finale.home, end: true }] : LEVELS, top = 214, solid = View.ready(), gap = solid ? save.finale ? 56 : 62 : save.finale ? 45 : 50, stops = [], H = top + gap * (list.length - 1) + 40;
   const pic = svg('svg', { viewBox: `0 0 360 ${H}`, role: 'group', 'aria-label': '换乘' });
-  svg('path', { d: `M30 -10V146L62 178V${save.finale ? H - 40 : H + 4}`, fill: 'none', stroke: '#111', 'stroke-width': 11, 'stroke-linejoin': 'round' }, pic);
-  svg('text', { x: 56, y: 100, 'font-size': 84, 'font-weight': 800, 'letter-spacing': -2 }, pic).textContent = '换乘';
-  svg('text', { x: 62, y: 131, 'font-size': 16 }, pic).textContent = '一张用词语连成的线路图';
+  svg('path', { class: 'flat', d: `M30 -10V146L62 178V${save.finale ? H - 40 : H + 4}`, fill: 'none', stroke: '#33261D', 'stroke-width': 11, 'stroke-linejoin': 'round' }, pic);
+  svg('text', { class: 'flat', x: 56, y: 100, 'font-size': 84, 'font-weight': 800, 'letter-spacing': -2 }, pic).textContent = '换乘';
+  stops.sub = svg('text', { x: 62, y: 131, 'font-size': 16 }, pic); stops.sub.textContent = '一张用词语连成的线路图';
   list.forEach((l, i) => {
-    const y = top + gap * i, ok = l.end || open(i), g = svg('g', ok ? { class: 'go', role: 'button', tabindex: 0, 'aria-label': l.title } : {}, pic);
-    svg('circle', { cx: 62, cy: y, r: 11, fill: '#fff', stroke: '#111', 'stroke-width': 3 }, g);
-    if (l.end || done(l.id)) svg('circle', { cx: 62, cy: y, r: 5, fill: '#111' }, g);
+    const y = top + gap * i, ok = l.end || open(i), g = svg('g', ok ? { class: 'go', role: 'button', tabindex: 0, 'aria-label': l.title } : {}, pic); stops.push({ y, ok, done: l.end || done(l.id), tag: g });
+    svg('circle', { class: 'flat', cx: 62, cy: y, r: 11, fill: '#FFFCF6', stroke: '#33261D', 'stroke-width': 3 }, g);
+    if (l.end || done(l.id)) svg('circle', { class: 'flat', cx: 62, cy: y, r: 5, fill: '#33261D' }, g);
     svg('text', { x: 92, y: y + 8, 'font-size': 23, 'font-weight': 600, class: ok ? '' : 'off' }, g).textContent = ok ? l.title : i === now + 1 ? '未开通' : '';
     if (l.end || done(l.id)) svg('text', { x: 336, y: y + 6, 'font-size': 14, 'text-anchor': 'end' }, g).textContent = l.end ? '再看一次' : half(l) ? '继续' : '重玩';
-    svg('rect', { x: 40, y: y - 24, width: 310, height: 48, fill: 'transparent' }, g);
+    svg('rect', { x: 40, y: y - 22, width: 310, height: 44, fill: 'transparent' }, g);
     if (ok) { const go = () => l.end ? finale() : enterLevel(l.id); g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
   });
-  const motion = h('button', { onclick: () => { save.motion = !save.motion; store(); label(); } }), label = () => { motion.textContent = `动态效果${save.motion ? '开' : '关'}`; motion.setAttribute('aria-pressed', save.motion); }; label();
-  show('', h('main', { className: 'cover' }, pic, h('div', { className: 'foot' },
+  const motion = h('button', { onclick: () => { save.motion = !save.motion; store(); label(); if (View.now) View.now.calm = calm(); } }), label = () => { motion.textContent = `动态效果${save.motion ? '开' : '关'}`; motion.setAttribute('aria-pressed', save.motion); }; label();
+  const foot = h('div', { className: 'foot' },
     now >= 0 ? h('button', { className: 'solid', onclick: () => { Sound.play('pick'); enterLevel(LEVELS[now].id); } }, begun ? '继续' : '开始') : save.finale ? h('button', { className: 'solid', onclick: facts }, '桥的来历') : null,
     h('p', {}, '站名和线路走向都是谜题内容，与真实地铁无关。'),
-    h('div', { className: 'opts' }, soundButton(), motion))));
+    h('div', { className: 'opts' }, soundButton(), motion)), main = h('main', { className: 'cover' }, pic, foot);
+  show('', main); if (solid) Gate.open(main, pic, foot, stops, now, save.finale);
 }
 function enterLevel(id) { const lv = levelOf(id); if (stateOf(lv).stage === 'done') save.levels[id] = fresh(lv); play(id); }
 function play(id) {
@@ -723,7 +952,7 @@ function play(id) {
   const map = new MetroMap(lv, i => tapStation(i)), stage = h('div', { className: 'stage' }, map.el);
   const bUndo = h('button', { onclick: undo }, '撤销'), bReset = h('button', { onclick: reset }, '重来'), bHint = h('button', { onclick: () => hints() }, '提示');
   show('play', h('header', { className: 'bar' }, h('button', { className: 'home', onclick: home, 'aria-label': '回首页' }, '‹ 换乘'), bUndo, bReset, bHint, soundButton()), h('div', { className: 'body' }, stage, tray));
-  leave = () => { gone = true; if (run) run.skip(); };
+  leave = () => { gone = true; if (run) run.skip(); }; City.open(map, stage);
 
   const buttons = new Map(lv.bank.map(w => { const b = h('button', { className: 'chip', onclick: () => tapChip(w) }, w); grab(b, () => w, () => place().indexOf(w)); chips.append(b); return [w, b]; }));
   map.st.forEach((s, i) => { if (free(i)) grab(s.g, () => place()[i], () => i); });
@@ -799,14 +1028,14 @@ function play(id) {
   const lock = v => { busy = v; bUndo.disabled = bReset.disabled = bHint.disabled = v; map.el.classList.toggle('locked', v || st.stage !== 'fill'); };
   async function solved() {
     lock(true); await new Promise(r => setTimeout(r, 450)); if (gone) return;
-    run = new Run(calm()); if (innerWidth < 900) tray.style.minHeight = tray.offsetHeight + 'px'; tray.replaceChildren(h('p', { className: 'say', role: 'status' }, '全线接通。地铁发车，站站停。'), h('button', { className: 'plain', onclick: () => run.skip() }, '跳过'));
-    stage.scrollTo({ top: 0 }); follow(); await map.metro(run, run.calm ? null : Scene.open(map, stage)); if (gone) return;
+    run = new Run(calm()); if (innerWidth < 900 && !map.deep) tray.style.minHeight = tray.offsetHeight + 'px'; tray.replaceChildren(h('p', { className: 'say', role: 'status' }, '全线接通。地铁发车，站站停。'), h('button', { className: 'plain', onclick: () => run.skip() }, '跳过'));
+    if (!map.deep) stage.scrollTo({ top: 0 }); follow(); await map.metro(run); if (gone) return;
     map.draw(place()); Sound.play('done');
     if (lv.password) { st.stage = 'ticket'; store(); ticket(true); }
     else if (lv.lines[0].loop) { st.stage = 'final'; store(); terminal(); }
     else { st.stage = 'done'; save.cleared[id] = true; store(); lock(true); tray.replaceChildren(h('p', { className: 'say', role: 'status' }, '全线通车。'), next ? h('button', { className: 'solid', onclick: () => enterLevel(next.id) }, `去${next.title}`) : h('button', { className: 'solid', onclick: home }, '回首页')); }
   }
-  function follow() { const mine = run; const f = () => { if (gone || run !== mine || !busy) return; const t = map.el.querySelector('.train path'); if (t) { const a = t.getBoundingClientRect(), b = stage.getBoundingClientRect(), d = a.top + a.height / 2 - (b.top + b.height * .55); if (Math.abs(d) > 4) stage.scrollTop += d * .12; } requestAnimationFrame(f); }; if (!mine.calm) requestAnimationFrame(f); }
+  function follow() { const mine = run; const f = () => { if (gone || run !== mine || !busy) return; const t = map.el.querySelector('.train path'); if (t) { const a = t.getBoundingClientRect(), b = stage.getBoundingClientRect(), d = a.top + a.height / 2 - (b.top + b.height * .55); if (Math.abs(d) > 4) stage.scrollTop += d * .12; } requestAnimationFrame(f); }; if (!mine.calm && !map.deep) requestAnimationFrame(f); }
   let enter = () => {};
   async function ticket(first) {
     const t = lv.ticket, input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, enterkeyhint: 'go', 'aria-label': '口令' }), note = h('span', { role: 'status' }), again = h('button', { type: 'button', onclick: () => pass() }, '再看一次列车经过');
@@ -837,7 +1066,7 @@ function play(id) {
 
   const depart = () => { st.stage = 'done'; save.cleared[id] = true; store(); journey(lv, next); };
   function destination() {
-    stage.replaceChildren(codonTable()); stage.classList.add('sheet'); stage.scrollTop = 0;
+    View.now?.close(); stage.replaceChildren(codonTable()); stage.classList.add('sheet'); stage.scrollTop = 0;
     const t = lv.ticket, input = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, enterkeyhint: 'go', 'aria-label': '目的地' }), note = h('span', { role: 'status' }, lv.dest.note), go = h('button', { className: 'solid' }, '核对');
     const form = h('form', { className: 'ticket', onsubmit: e => { e.preventDefault(); enter(input.value); } }, ...ticketHead(t), h('div', { className: 'pass' }, h('label', {}, '目的地'), input, go));
     tray.style.minHeight = ''; tray.replaceChildren(form, h('div', { className: 'under' }, note)); lock(false); bUndo.disabled = bReset.disabled = true;
@@ -853,9 +1082,9 @@ function play(id) {
     input.addEventListener('compositionstart', () => input.classList.add('typing')); input.addEventListener('compositionend', () => input.classList.remove('typing'));
     const tabs = cities.map(c => h('button', { type: 'button', onclick: () => view(c) }, c.title));
     const view = c => {
-      const m = new MetroMap(c, () => {}); m.draw(c.stations.map(s => s.a)); m.el.classList.add('locked');
+      const m = new MetroMap(c, () => {}); m.el.classList.add('locked');
       if (c.password) { m.el.classList.add('express', 'reveal'); m.st.forEach(s => s.hub && s.g.classList.add('halt')); }
-      stage.replaceChildren(m.el); stage.scrollTop = 0; tabs.forEach((b, i) => b.setAttribute('aria-pressed', cities[i] === c)); pass.textContent = c.password || '';
+      View.now?.close(); stage.replaceChildren(m.el); stage.scrollTop = 0; City.open(m, stage); m.draw(c.stations.map(s => s.a)); tabs.forEach((b, i) => b.setAttribute('aria-pressed', cities[i] === c)); pass.textContent = c.password || '';
     };
     const form = h('form', { className: 'pass', onsubmit: e => { e.preventDefault(); enter(input.value); } }, h('label', {}, '终到站'), input, h('button', { className: 'solid' }, '到站'));
     tray.style.minHeight = ''; tray.replaceChildren(h('div', { className: 'final' }, h('div', { className: 'tabs', role: 'group', 'aria-label': '回看线路图' }, ...tabs, pass), ...F.clues.map(c => h('p', { className: 'clue' }, c)), form, h('div', { className: 'under' }, note)));
@@ -882,15 +1111,15 @@ function codonTable() {
   const B = 'UCAG', A = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'; let i = 0;
   const cell = {}; for (const a of B) for (const b of B) for (const c of B) (cell[a + b] ||= []).push([a + b + c, A[i++]]);
   return h('div', {}, h('h2', {}, '密码子表'), h('p', {}, '每三个碱基对应一个氨基酸，后面是它的单字母缩写。'),
-    h('table', { className: 'codons' }, ...[...B].map(a => h('tr', {}, ...[...B].map(b => h('td', {}, ...cell[a + b].map(([c, x]) => h('div', {}, c, h('b', {}, x === '*' ? '终止' : x)))))))));
+    h('table', { className: 'codons', role: 'presentation' }, ...[...B].map(a => h('tr', {}, ...[...B].map(b => h('td', {}, ...cell[a + b].map(([c, x]) => h('div', {}, c, h('b', {}, x === '*' ? '终止' : x)))))))));
 }
 async function journey(lv, next) {
   const names = lv.journey, gap = 130, run = new Run(calm()), stops = h('div', { className: 'stops' }, ...names.map((n, i) => h('div', { className: i === names.length - 1 ? 'end' : '', style: `top:${i * gap}px` }, h('i'), n)));
   const box = h('div', { className: 'journey' }, h('div', { className: 'way' }), stops, h('div', { className: 'car' }), h('button', { className: 'skip plain', onclick: () => run.skip() }, '跳过'),
     h('div', { className: 'arrive' }, h('p', { role: 'status' }, lv.arrive), h('button', { className: 'solid', onclick: () => next ? enterLevel(next.id) : home() }, next ? '出站' : '回首页')));
-  show('', box); leave = () => run.skip();
-  const total = gap * (names.length - 1), go = k => { stops.style.transform = `translateY(${-total * k}px)`; };
-  if (!run.calm) { await run.wait(600); Sound.play('long'); await run.tween(1300 + names.length * 180, go, cruise); }
+  show('', box); leave = () => run.skip(); const ride = Between.open(box, names);
+  const total = gap * (names.length - 1), go = k => { ride?.go(k); stops.style.transform = `translateY(${-total * k}px)`; };
+  if (!run.calm) { await run.wait(600); Sound.play('long'); await run.tween(1300 + names.length * (ride ? 240 : 180), go, cruise); }
   go(1); Sound.play('halt'); box.classList.add('in');
 }
 
